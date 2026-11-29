@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.11.28.2120",
+   "version": "2026.11.28.2202",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.28.2120.npk",
-   "size": 47699197,
-   "sha256": "71f3e2728d29bf0963616177ac620043767de04243f425bf6a753ae29aee5d3a",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.28.2202.npk",
+   "size": 47701524,
+   "sha256": "d6822ea41232fd56d1a05f3782b430264afb88882aec2a09701e2698dc459506",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.11.28.2202",
+     "notes": "- L5: a missing file's check for a socket's name without the kernel lock"
+    },
     {
      "version": "2026.11.28.2120",
      "notes": "- L5: a read that let the lock go sleeps if the filesystems were taken"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.24.1749",
      "notes": "- A module's poll can wait without holding the desktop up; the Wi-Fi driver's sleeps do (wifi-intel 0.2-3)"
-    },
-    {
-     "version": "2026.11.23.2335",
-     "notes": "- A remembered Wi-Fi network isn't joined by itself while the cable has a link"
     }
    ],
    "icon": "icons/nova.png",
