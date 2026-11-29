@@ -842,17 +842,25 @@
   },
   {
    "name": "nova",
-   "version": "2026.11.28.2244",
+   "version": "2026.11.28.2311",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.28.2244.npk",
-   "size": 47707118,
-   "sha256": "151bc1908b13e9007966b58bdffeae34192b5ed6d435bdc582bc517e59fd61a7",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.28.2311.npk",
+   "size": 47712547,
+   "sha256": "5593224e5f196228f18ecc5ed8af611301e0de7fd66036f097233746067e36d5",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.11.28.2311",
+     "notes": "- L5: a file fault's pages filled without the kernel lock"
+    },
+    {
+     "version": "2026.11.28.2251",
+     "notes": "- prof.py: the fault kinds' line no longer hides the sample count"
+    },
     {
      "version": "2026.11.28.2244",
      "notes": "- L5: copy-on-write and fresh tables' faults without the kernel lock"
@@ -964,14 +972,6 @@
     {
      "version": "2026.11.24.2242",
      "notes": "- The watchdog, the sound and the scheduler's scan go by the time gone by; the desktop's stalls are logged"
-    },
-    {
-     "version": "2026.11.24.1830",
-     "notes": "- igc: an interrupt when frames come (MSI), the poll kept beside it"
-    },
-    {
-     "version": "2026.11.24.1823",
-     "notes": "- The profiler times input to the screen only when handling it changed the screen"
     }
    ],
    "icon": "icons/nova.png",
