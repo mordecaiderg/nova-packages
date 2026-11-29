@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.11.29.0213",
+   "version": "2026.11.29.1701",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.29.0213.npk",
-   "size": 47714653,
-   "sha256": "c090c38c8bf97c8690547d80e95dd7a1355625c8696b68316206aba9966b4823",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.29.1701.npk",
+   "size": 47716392,
+   "sha256": "449d77fcc9c5de34445d87205133effa385bc9b4096c7b591f6a2e760c26e178",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.11.29.1701",
+     "notes": "- An idle processor is told of a ready task at once, not at its next tick"
+    },
     {
      "version": "2026.11.29.0213",
      "notes": "- A write to a shared page mprotect made read-only is refused; one read-only at a fork is copied"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.25.1546",
      "notes": "- The serial port's status is read once a line, not twice a byte"
-    },
-    {
-     "version": "2026.11.25.1446",
-     "notes": "- The serial port isn't waited for with the kernel lock"
     }
    ],
    "icon": "icons/nova.png",
