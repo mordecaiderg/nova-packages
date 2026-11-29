@@ -842,17 +842,25 @@
   },
   {
    "name": "nova",
-   "version": "2026.11.28.2343",
+   "version": "2026.11.29.0213",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.28.2343.npk",
-   "size": 47713332,
-   "sha256": "06a45a7c828424b19aee3810f8361c67402ed75cf1b9f51c3b49fe6ba217a1f9",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.29.0213.npk",
+   "size": 47714653,
+   "sha256": "c090c38c8bf97c8690547d80e95dd7a1355625c8696b68316206aba9966b4823",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.11.29.0213",
+     "notes": "- A write to a shared page mprotect made read-only is refused; one read-only at a fork is copied"
+    },
+    {
+     "version": "2026.11.29.0146",
+     "notes": "- ext2check.py: a folder with a name in it twice is a problem"
+    },
     {
      "version": "2026.11.28.2343",
      "notes": "- L5: fork's copy without the kernel lock; exec frees the old program later"
@@ -964,14 +972,6 @@
     {
      "version": "2026.11.25.1446",
      "notes": "- The serial port isn't waited for with the kernel lock"
-    },
-    {
-     "version": "2026.11.24.2322",
-     "notes": "- Window shadows and outlines from a kept picture; none drawn where none can show"
-    },
-    {
-     "version": "2026.11.24.2253",
-     "notes": "- A login no longer walks the home folder in the desktop's loop"
     }
    ],
    "icon": "icons/nova.png",
