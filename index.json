@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.11.28.2031",
+   "version": "2026.11.28.2120",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.28.2031.npk",
-   "size": 47698966,
-   "sha256": "04c9a2a314cd4a22fb0a222f6efba4daff27188b60a24365f95c05711dfe8f60",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.28.2120.npk",
+   "size": 47699197,
+   "sha256": "71f3e2728d29bf0963616177ac620043767de04243f425bf6a753ae29aee5d3a",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.11.28.2120",
+     "notes": "- L5: a read that let the lock go sleeps if the filesystems were taken"
+    },
     {
      "version": "2026.11.28.2031",
      "notes": "- L5: a read's fresh buffer made without the kernel lock"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.23.2335",
      "notes": "- A remembered Wi-Fi network isn't joined by itself while the cable has a link"
-    },
-    {
-     "version": "2026.11.23.2321",
-     "notes": "- A page fault reads its file page without the process's memory lock"
     }
    ],
    "icon": "icons/nova.png",
