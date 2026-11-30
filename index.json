@@ -842,17 +842,25 @@
   },
   {
    "name": "nova",
-   "version": "2026.11.29.2117",
+   "version": "2026.11.29.2238",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.29.2117.npk",
-   "size": 47714817,
-   "sha256": "5e75efae39b9c887427b4ff5e03be63ce1447ab63b9e03722bf5fa403fcce501",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.29.2238.npk",
+   "size": 47719634,
+   "sha256": "f548d4cbc1fca903847ce0129e3a587e4a4192ea503bbb060accdcbc239f56fb",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.11.29.2238",
+     "notes": "- The idle processor's wake-up interrupt is back"
+    },
+    {
+     "version": "2026.11.29.2219",
+     "notes": "- An fd number is chosen and filled in at once; pread keeps the file it found"
+    },
     {
      "version": "2026.11.29.2117",
      "notes": "- Take the idle processor's wake-up interrupt out again"
@@ -964,14 +972,6 @@
     {
      "version": "2026.11.25.2037",
      "notes": "- NVK on Nova: no export of every allocation to a device file closed at once"
-    },
-    {
-     "version": "2026.11.25.1732",
-     "notes": "- The see-through dock's blur and blending without the kernel lock"
-    },
-    {
-     "version": "2026.11.25.1658",
-     "notes": "- A flushed window's picture is copied without the kernel lock"
     }
    ],
    "icon": "icons/nova.png",
