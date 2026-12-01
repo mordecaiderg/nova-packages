@@ -408,17 +408,60 @@
    ]
   },
   {
+   "name": "steam",
+   "version": "1.0-5",
+   "description": "Steam: starts the Windows Steam (installed under Wine) from the launcher",
+   "depends": [
+    "wine"
+   ],
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/steam-1.0-5.npk",
+   "size": 328957,
+   "sha256": "07e30ed56fa277d43fbf97e7866639acfb77348dd071125c2bc444f12570e47c",
+   "title": "Steam",
+   "category": "Games",
+   "about": "A tile for Steam in the launcher and the dock, so that it starts with a click and not from the Terminal. It starts the Windows version of Steam under Wine. Steam itself is not in this package: download SteamSetup.exe from store.steampowered.com and run it once with wine in the Terminal (wine ~/Downloads/SteamSetup.exe), and run wine --dxvk once so games use the graphics card. Steam's window takes up to a minute to appear; closed, it hides to Steam's icon in the top bar, whose menu has Exit Steam. Games need the NVIDIA driver and Vulkan packages. Early: some games work, many do not yet.",
+   "app": "steam",
+   "changes": [
+    {
+     "version": "1.0-5",
+     "notes": "- For finding a fault: Steam is started so that a Steam that has stopped can report where each of its threads is. Nothing changes in normal use."
+    },
+    {
+     "version": "1.0-4",
+     "notes": "- Closing Steam's window hides it to its icon in the top bar, as on Windows: a click on the icon brings the window back, and Exit Steam in the icon's menu ends Steam. Needs Nova 2026.11.27.2027 and Wine 11.0-38."
+    },
+    {
+     "version": "1.0-3",
+     "notes": "- Closing Steam's window ends Steam, and Wine with it. It used to go on running where nothing showed it: on Windows it hides in the system tray, which Nova does not have yet. Needs Wine 11.0-26."
+    },
+    {
+     "version": "1.0-2",
+     "notes": "- Starting Steam again right after closing it works: the start used to fail twice and say so, because the Steam just closed was still going away and took the new one with it. The tile now waits for that to finish and tries again."
+    },
+    {
+     "version": "1.0-1",
+     "notes": "- New: a Steam tile in the launcher. It starts the Windows Steam installed under Wine, and starts it again by itself when the first start ends at once."
+    }
+   ],
+   "icon": "icons/steam.png",
+   "icon_sha256": "264f1e31823470b553c2c538ff9b3065f4bb66e5d335fbb26f37afad23f53e6e"
+  },
+  {
    "name": "wine",
-   "version": "11.0-40",
+   "version": "11.0-41",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-40.npk",
-   "size": 151838300,
-   "sha256": "be70726f68065323011b9e30c8925763893d7a124e40aa3fccbc427fcab7b6cf",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-41.npk",
+   "size": 151843970,
+   "sha256": "66338fe50ea5e7275b074ce66f021db6b7bdd372dee43a77f89b78ab3a2aecce",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-41",
+     "notes": "- Steam starts every time: now and then its browser helper stopped at its start (\"Steamwebhelper is not responding\"), more often since Nova's processors hand work to each other faster. Wine starts each program by forking twice, and a fork made while another thread was inside malloc left the copy with libc's lock taken by a thread it doesn't have; the copy's own fork then waited for good, and the helper for the copy. libc's fork now holds that lock itself (Wine carries its own libc: this is the same fix as in Nova).\n- `novamode suspend` (tests/wine.sh) no longer stops now and then: between suspending and resuming its worker it asked GetFileAttributesW, which takes the process heap's and the PEB's locks, and a worker suspended holding one never came back (Windows has the same trap). It now asks ntdll for the file's attributes by its NT name, which still needs malloc on the Unix side, as the test is for. A round stuck for 20 s says in which call, and who holds the PEB's lock. Nothing else changes."
+    },
     {
      "version": "11.0-40",
      "notes": "- A tray icon's menu closes on a click elsewhere every time, not only the first: a click on a tray icon now makes its program the active one, as Windows lets it, so the click away has a program to deactivate. Steam's menu closed once and then stayed open."
@@ -534,51 +577,8 @@
     {
      "version": "11.0-12",
      "notes": "- Windows programs can check certificates and signatures and make secure (https) connections: Wine has GnuTLS now. Steam needs this to reach its logon servers."
-    },
-    {
-     "version": "11.0-11",
-     "notes": "- A program that prepares its picture before its window is shown (Chromium, so Steam's windows) shows it once the window is there, and keeps showing it when the window is resized."
     }
    ]
-  },
-  {
-   "name": "steam",
-   "version": "1.0-5",
-   "description": "Steam: starts the Windows Steam (installed under Wine) from the launcher",
-   "depends": [
-    "wine"
-   ],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/steam-1.0-5.npk",
-   "size": 328957,
-   "sha256": "07e30ed56fa277d43fbf97e7866639acfb77348dd071125c2bc444f12570e47c",
-   "title": "Steam",
-   "category": "Games",
-   "about": "A tile for Steam in the launcher and the dock, so that it starts with a click and not from the Terminal. It starts the Windows version of Steam under Wine. Steam itself is not in this package: download SteamSetup.exe from store.steampowered.com and run it once with wine in the Terminal (wine ~/Downloads/SteamSetup.exe), and run wine --dxvk once so games use the graphics card. Steam's window takes up to a minute to appear; closed, it hides to Steam's icon in the top bar, whose menu has Exit Steam. Games need the NVIDIA driver and Vulkan packages. Early: some games work, many do not yet.",
-   "app": "steam",
-   "changes": [
-    {
-     "version": "1.0-5",
-     "notes": "- For finding a fault: Steam is started so that a Steam that has stopped can report where each of its threads is. Nothing changes in normal use."
-    },
-    {
-     "version": "1.0-4",
-     "notes": "- Closing Steam's window hides it to its icon in the top bar, as on Windows: a click on the icon brings the window back, and Exit Steam in the icon's menu ends Steam. Needs Nova 2026.11.27.2027 and Wine 11.0-38."
-    },
-    {
-     "version": "1.0-3",
-     "notes": "- Closing Steam's window ends Steam, and Wine with it. It used to go on running where nothing showed it: on Windows it hides in the system tray, which Nova does not have yet. Needs Wine 11.0-26."
-    },
-    {
-     "version": "1.0-2",
-     "notes": "- Starting Steam again right after closing it works: the start used to fail twice and say so, because the Steam just closed was still going away and took the new one with it. The tile now waits for that to finish and tries again."
-    },
-    {
-     "version": "1.0-1",
-     "notes": "- New: a Steam tile in the launcher. It starts the Windows Steam installed under Wine, and starts it again by itself when the first start ends at once."
-    }
-   ],
-   "icon": "icons/steam.png",
-   "icon_sha256": "264f1e31823470b553c2c538ff9b3065f4bb66e5d335fbb26f37afad23f53e6e"
   }
  ]
 }
