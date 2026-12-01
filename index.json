@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.11.30.2230",
+   "version": "2026.11.30.2315",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.30.2230.npk",
-   "size": 47715863,
-   "sha256": "8674b773c91282da3221f7b05962aedcb73a4a30b016aaca99c7d7bce363a41f",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.11.30.2315.npk",
+   "size": 47715843,
+   "sha256": "3becd0c557a221ed1fed48e6ac3c16ee55df732a955446b3ecacf6b6dae803e2",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.11.30.2315",
+     "notes": "- wget ends on an answer without a Content-Length"
+    },
     {
      "version": "2026.11.30.2230",
      "notes": "- fork holds libc's lock: a child of a program with busy threads goes on"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.25.2126",
      "notes": "- A program's code is read 256 KiB at a time as it is first touched"
-    },
-    {
-     "version": "2026.11.25.2116",
-     "notes": "- mmap, munmap and mprotect of anonymous memory without the kernel lock"
     }
    ],
    "icon": "icons/nova.png",
