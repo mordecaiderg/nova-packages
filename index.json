@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.01.1738",
+   "version": "2026.12.01.2108",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.01.1738.npk",
-   "size": 47717330,
-   "sha256": "fbc0bca3e04e4c91a17961eaa462372eb09f3f73b3822bb64c00f67ea3cbc398",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.01.2108.npk",
+   "size": 47722597,
+   "sha256": "1014a7d6932c491217955573335aac941b0da29fe1811025a5fc35346c96ca56",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.01.2108",
+     "notes": "- File calls no longer queue for seconds behind programs that write hard"
+    },
     {
      "version": "2026.12.01.1738",
      "notes": "- The desktop lists ~/Desktop when a name in it changed, not every second"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.26.0017",
      "notes": "- sched_yield without the kernel lock while nothing waits to run"
-    },
-    {
-     "version": "2026.11.25.2134",
-     "notes": "- The larger reads of a program's code only for large programs"
     }
    ],
    "icon": "icons/nova.png",
