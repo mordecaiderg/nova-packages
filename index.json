@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.01.2135",
+   "version": "2026.12.02.2223",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.01.2135.npk",
-   "size": 47723261,
-   "sha256": "d37ed5024514c4f1128c5a49ad6bda091ec1ad7329b3ec40e7008cbc00ee755b",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.02.2223.npk",
+   "size": 47727171,
+   "sha256": "b9ce3946d04ca318008a02464740ffca8f0e6299d036966628271a59a9cbf0dc",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.02.2223",
+     "notes": "- Tasks that woke run before those that only compute\n- exFAT: the repair after a power cut ends chains and clears half entry sets"
+    },
     {
      "version": "2026.12.01.2135",
      "notes": "- ext2: a power cut no longer leaves a fresh group's files marked free"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.27.0216",
      "notes": "- A process's or thread's number rests five seconds before it is reused"
-    },
-    {
-     "version": "2026.11.26.0229",
-     "notes": "- An ended process's memory is given back a millisecond a turn"
     }
    ],
    "icon": "icons/nova.png",
