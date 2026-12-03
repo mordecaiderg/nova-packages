@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-41",
+   "version": "11.0-42",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-41.npk",
-   "size": 151843970,
-   "sha256": "66338fe50ea5e7275b074ce66f021db6b7bdd372dee43a77f89b78ab3a2aecce",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-42.npk",
+   "size": 151844481,
+   "sha256": "23cdac5d88a121df9581e51e6eaa04353ae4514fe2f9288ca72d8fbef4107087",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-42",
+     "notes": "- Steam's tabs no longer show the page of the tab before (a second click on the tab put it right), which happened while a download kept the processors busy. A program's pages are child windows drawn by another of its processes; the picture in the window was put together only when one of them was drawn, from the pages showing at that moment, and a page hidden or shown a moment later changed nothing on the screen. Nova's Vulkan now looks every 60 ms whether a page was hidden or shown and puts the window's picture together again when one was. Not yet seen on a PC (QEMU has no graphics card to try it with)."
+    },
     {
      "version": "11.0-41",
      "notes": "- Steam starts every time: now and then its browser helper stopped at its start (\"Steamwebhelper is not responding\"), more often since Nova's processors hand work to each other faster. Wine starts each program by forking twice, and a fork made while another thread was inside malloc left the copy with libc's lock taken by a thread it doesn't have; the copy's own fork then waited for good, and the helper for the copy. libc's fork now holds that lock itself (Wine carries its own libc: this is the same fix as in Nova).\n- `novamode suspend` (tests/wine.sh) no longer stops now and then: between suspending and resuming its worker it asked GetFileAttributesW, which takes the process heap's and the PEB's locks, and a worker suspended holding one never came back (Windows has the same trap). It now asks ntdll for the file's attributes by its NT name, which still needs malloc on the Unix side, as the test is for. A round stuck for 20 s says in which call, and who holds the PEB's lock. Nothing else changes."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-13",
      "notes": "- DirectX programs get the system memory they ask for: the graphics driver thought only a few megabytes were free. Steam ended just after signing in because of it."
-    },
-    {
-     "version": "11.0-12",
-     "notes": "- Windows programs can check certificates and signatures and make secure (https) connections: Wine has GnuTLS now. Steam needs this to reach its logon servers."
     }
    ]
   }
