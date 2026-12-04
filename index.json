@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.03.1911",
+   "version": "2026.12.03.2004",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.03.1911.npk",
-   "size": 47727556,
-   "sha256": "1bc4b8226a16f0dff913d17c9cfff97cf019d3177985b27e1e80d2e19f64900b",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.03.2004.npk",
+   "size": 47727066,
+   "sha256": "372082abe9317bceef1450d7b9d3fd7379d456ae5e4007bee7bc33b5a9a53f85",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.03.2004",
+     "notes": "- Take the burst priority back out: it was slower on a real PC"
+    },
     {
      "version": "2026.12.03.1911",
      "notes": "- A short burst of work gets a processor ahead of long computing"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.27.1531",
      "notes": "- libc: a signal handler can put its signal off while the thread holds libc's lock"
-    },
-    {
-     "version": "2026.11.27.0408",
-     "notes": "- A popup placed on the screen is drawn over the dock and the top bar"
     }
    ],
    "icon": "icons/nova.png",
