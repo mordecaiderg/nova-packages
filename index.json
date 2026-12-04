@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.03.2117",
+   "version": "2026.12.03.2210",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.03.2117.npk",
-   "size": 47728669,
-   "sha256": "391e2f8c9500e0ffec6372277556c963ead9c2546bb141c62db5e499eeef419e",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.03.2210.npk",
+   "size": 47729201,
+   "sha256": "b35892380969a4cf156ae1152c2369405c039cbac5fe8f90429241dbdfefb99f",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.03.2210",
+     "notes": "- The desktop no longer asks the disk four times a second whether Wine is an app"
+    },
     {
      "version": "2026.12.03.2117",
      "notes": "- The card's report says why a poll left frames in the ring"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.27.2027",
      "notes": "- The tray: programs' icons in the top bar (roadmap 9.27)"
-    },
-    {
-     "version": "2026.11.27.1818",
-     "notes": "- Wine 11.0-37: a kept picture is shown as soon as its window is there"
     }
    ],
    "icon": "icons/nova.png",
