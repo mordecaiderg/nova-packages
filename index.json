@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.03.2210",
+   "version": "2026.12.03.2329",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.03.2210.npk",
-   "size": 47729201,
-   "sha256": "b35892380969a4cf156ae1152c2369405c039cbac5fe8f90429241dbdfefb99f",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.03.2329.npk",
+   "size": 47730461,
+   "sha256": "ee3b670f90726626125eb967d27c16504e00904dcebc8814cb5673a78f1335a7",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.03.2329",
+     "notes": "- Received frames get buffers of Nova's own, 32768 on a big machine"
+    },
     {
      "version": "2026.12.03.2210",
      "notes": "- The desktop no longer asks the disk four times a second whether Wine is an app"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.27.2057",
      "notes": "- A windowless popup isn't told of a press on its own program's window"
-    },
-    {
-     "version": "2026.11.27.2027",
-     "notes": "- The tray: programs' icons in the top bar (roadmap 9.27)"
     }
    ],
    "icon": "icons/nova.png",
