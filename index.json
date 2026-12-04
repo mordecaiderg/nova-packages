@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.03.2052",
+   "version": "2026.12.03.2117",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.03.2052.npk",
-   "size": 47727629,
-   "sha256": "900d1df874ee4c6e4bf9502340adfbcd096a5253962305dfe0852aa6f470fbf4",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.03.2117.npk",
+   "size": 47728669,
+   "sha256": "391e2f8c9500e0ffec6372277556c963ead9c2546bb141c62db5e499eeef419e",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.03.2117",
+     "notes": "- The card's report says why a poll left frames in the ring"
+    },
     {
      "version": "2026.12.03.2052",
      "notes": "- igc: a receive ring of 4096 frames, and the longest it went unread in the log"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.27.1818",
      "notes": "- Wine 11.0-37: a kept picture is shown as soon as its window is there"
-    },
-    {
-     "version": "2026.11.27.1657",
-     "notes": "- Wine 11.0-36: a swapchain made before its window keeps the size asked for"
     }
    ],
    "icon": "icons/nova.png",
