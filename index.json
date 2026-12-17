@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.17.1947",
+   "version": "2026.12.17.2037",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.17.1947.npk",
-   "size": 47899257,
-   "sha256": "acd1c7bcba627fe693dda037f9260340020b0ba286a5c208ec29e20cabb8efa1",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.17.2037.npk",
+   "size": 47899891,
+   "sha256": "36e6398d9821bbfe5984ad51cec362a01617fdebcfc5ead3486db417403a055c",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.17.2037",
+     "notes": "- ext2 writes a changed pointer block once a write, not once a block\n- smp.c: the comment on halted disk waits says what was really seen"
+    },
     {
      "version": "2026.12.17.1947",
      "notes": "- Disk waits spin again when the drive's interrupts never come"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.29.0411",
      "notes": "- L5: a file fault's pages filled without the kernel lock"
-    },
-    {
-     "version": "2026.11.29.0351",
-     "notes": "- prof.py: the fault kinds' line no longer hides the sample count"
     }
    ],
    "icon": "icons/nova.png",
