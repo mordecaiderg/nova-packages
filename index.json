@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.17.1723",
+   "version": "2026.12.17.1815",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.17.1723.npk",
-   "size": 47897561,
-   "sha256": "193a72ac8f2f257148b33174e7ae7d99fcdef5162c6e092bcbb56191a4c5c7cb",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.17.1815.npk",
+   "size": 47898877,
+   "sha256": "73a7d00c088ebb8912b047846f38c6ebb9756d087e07f07ae73702e2c0a94996",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.17.1815",
+     "notes": "- The profiler times sleeps for the filesystems' lock and its holds alone\n- chdir runs its lookups without the kernel lock again"
+    },
     {
      "version": "2026.12.17.1723",
      "notes": "- A mapped file's read leaves the file's position alone, inside the read"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.29.0344",
      "notes": "- L5: copy-on-write and fresh tables' faults without the kernel lock"
-    },
-    {
-     "version": "2026.11.29.0302",
-     "notes": "- L5: a missing file's check for a socket's name without the kernel lock"
     }
    ],
    "icon": "icons/nova.png",
