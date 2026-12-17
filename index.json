@@ -842,136 +842,136 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.17.0347",
+   "version": "2026.12.17.0609",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.17.0347.npk",
-   "size": 47893245,
-   "sha256": "051041675e93bf6aac924ef772e4fbaa564b1f73fe02e4a4e9c6ed8746cb82d4",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.17.0609.npk",
+   "size": 47893916,
+   "sha256": "a990348e14b0f9e940b7ae696da9deb95497d31e1bb2b15dfb7853fb71a26bac",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
     {
+     "version": "2026.12.17.0609",
+     "notes": "- Nova's version is its last commit's time in UTC"
+    },
+    {
+     "version": "2026.12.17.0607",
+     "notes": "- chdir runs its lookups without the kernel lock, like stat"
+    },
+    {
      "version": "2026.12.17.0347",
      "notes": "- Kernel locking: scheduler lock, lock-free pipes/futexes/sockets/threads, filesystem lock split, waitpid and exit off the big lock (#2)"
     },
     {
-     "version": "2026.12.03.2329",
+     "version": "2026.12.04.0429",
      "notes": "- Received frames get buffers of Nova's own, 32768 on a big machine"
     },
     {
-     "version": "2026.12.03.2210",
+     "version": "2026.12.04.0310",
      "notes": "- The desktop no longer asks the disk four times a second whether Wine is an app"
     },
     {
-     "version": "2026.12.03.2117",
+     "version": "2026.12.04.0217",
      "notes": "- The card's report says why a poll left frames in the ring"
     },
     {
-     "version": "2026.12.03.2052",
+     "version": "2026.12.04.0152",
      "notes": "- igc: a receive ring of 4096 frames, and the longest it went unread in the log"
     },
     {
-     "version": "2026.12.03.2004",
+     "version": "2026.12.04.0104",
      "notes": "- Take the burst priority back out: it was slower on a real PC"
     },
     {
-     "version": "2026.12.03.1911",
+     "version": "2026.12.04.0011",
      "notes": "- A short burst of work gets a processor ahead of long computing"
     },
     {
-     "version": "2026.12.02.2314",
+     "version": "2026.12.03.0414",
      "notes": "- Wine 11.0-42: a window's picture is put together again when a page is hidden or shown"
     },
     {
-     "version": "2026.12.02.2223",
+     "version": "2026.12.03.0323",
      "notes": "- Tasks that woke run before those that only compute\n- exFAT: the repair after a power cut ends chains and clears half entry sets"
     },
     {
-     "version": "2026.12.01.2135",
+     "version": "2026.12.02.0235",
      "notes": "- ext2: a power cut no longer leaves a fresh group's files marked free"
     },
     {
-     "version": "2026.12.01.2108",
+     "version": "2026.12.02.0208",
      "notes": "- File calls no longer queue for seconds behind programs that write hard"
     },
     {
-     "version": "2026.12.01.1738",
+     "version": "2026.12.01.2238",
      "notes": "- The desktop lists ~/Desktop when a name in it changed, not every second"
     },
     {
-     "version": "2026.11.30.2315",
+     "version": "2026.12.01.0415",
      "notes": "- wget ends on an answer without a Content-Length"
     },
     {
-     "version": "2026.11.30.2230",
+     "version": "2026.12.01.0330",
      "notes": "- fork holds libc's lock: a child of a program with busy threads goes on"
     },
     {
-     "version": "2026.11.29.2238",
+     "version": "2026.11.30.0338",
      "notes": "- The idle processor's wake-up interrupt is back"
     },
     {
-     "version": "2026.11.29.2219",
+     "version": "2026.11.30.0319",
      "notes": "- An fd number is chosen and filled in at once; pread keeps the file it found"
     },
     {
-     "version": "2026.11.29.2117",
+     "version": "2026.11.30.0217",
      "notes": "- Take the idle processor's wake-up interrupt out again"
     },
     {
-     "version": "2026.11.29.1805",
+     "version": "2026.11.29.2305",
      "notes": "- A 6 MB TCP receive window; prof.py keeps its sample count"
     },
     {
-     "version": "2026.11.29.1701",
+     "version": "2026.11.29.2201",
      "notes": "- An idle processor is told of a ready task at once, not at its next tick"
     },
     {
-     "version": "2026.11.29.0213",
+     "version": "2026.11.29.0713",
      "notes": "- A write to a shared page mprotect made read-only is refused; one read-only at a fork is copied"
     },
     {
-     "version": "2026.11.29.0146",
+     "version": "2026.11.29.0646",
      "notes": "- ext2check.py: a folder with a name in it twice is a problem"
     },
     {
-     "version": "2026.11.28.2343",
+     "version": "2026.11.29.0443",
      "notes": "- L5: fork's copy without the kernel lock; exec frees the old program later"
     },
     {
-     "version": "2026.11.28.2311",
+     "version": "2026.11.29.0411",
      "notes": "- L5: a file fault's pages filled without the kernel lock"
     },
     {
-     "version": "2026.11.28.2251",
+     "version": "2026.11.29.0351",
      "notes": "- prof.py: the fault kinds' line no longer hides the sample count"
     },
     {
-     "version": "2026.11.28.2244",
+     "version": "2026.11.29.0344",
      "notes": "- L5: copy-on-write and fresh tables' faults without the kernel lock"
     },
     {
-     "version": "2026.11.28.2202",
+     "version": "2026.11.29.0302",
      "notes": "- L5: a missing file's check for a socket's name without the kernel lock"
     },
     {
-     "version": "2026.11.28.2120",
+     "version": "2026.11.29.0220",
      "notes": "- L5: a read that let the lock go sleeps if the filesystems were taken"
     },
     {
-     "version": "2026.11.28.2031",
+     "version": "2026.11.29.0131",
      "notes": "- L5: a read's fresh buffer made without the kernel lock"
-    },
-    {
-     "version": "2026.11.28.0140",
-     "notes": "- L5: file calls answer TLB flushes; making and removing files without the lock"
-    },
-    {
-     "version": "2026.11.28.0000",
-     "notes": "- L5: reads, writes and lookups run their filesystem call without the kernel lock"
     }
    ],
    "icon": "icons/nova.png",
