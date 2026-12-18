@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.17.2300",
+   "version": "2026.12.18.0304",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.17.2300.npk",
-   "size": 47908930,
-   "sha256": "6ed23d51830b5d94fbf1ae092a34e214d47ed18037f6f35b74966839d4044439",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.0304.npk",
+   "size": 47916558,
+   "sha256": "d8706237b3905ed4a37210c85ab6b2cf6ac40c1c3f449a9de3d4def442dd8b4c",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.18.0304",
+     "notes": "- The network card's frames are taken without the kernel lock"
+    },
     {
      "version": "2026.12.17.2300",
      "notes": "- The profiler times the tick's parts and the wait at a filesystem call's end"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.29.2201",
      "notes": "- An idle processor is told of a ready task at once, not at its next tick"
-    },
-    {
-     "version": "2026.11.29.0713",
-     "notes": "- A write to a shared page mprotect made read-only is refused; one read-only at a fork is copied"
     }
    ],
    "icon": "icons/nova.png",
