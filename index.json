@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.18.0304",
+   "version": "2026.12.18.0440",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.0304.npk",
-   "size": 47916558,
-   "sha256": "d8706237b3905ed4a37210c85ab6b2cf6ac40c1c3f449a9de3d4def442dd8b4c",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.0440.npk",
+   "size": 47916559,
+   "sha256": "c7a0c343479a2ece322055e728b81fc390d8ea45b6af5a19b3d6d57dbf3d9402",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.18.0440",
+     "notes": "- The program cache drops an entry once; a program's bss is zeroed at its start again"
+    },
     {
      "version": "2026.12.18.0304",
      "notes": "- The network card's frames are taken without the kernel lock"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.29.2305",
      "notes": "- A 6 MB TCP receive window; prof.py keeps its sample count"
-    },
-    {
-     "version": "2026.11.29.2201",
-     "notes": "- An idle processor is told of a ready task at once, not at its next tick"
     }
    ],
    "icon": "icons/nova.png",
