@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.18.0440",
+   "version": "2026.12.18.0528",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.0440.npk",
-   "size": 47916559,
-   "sha256": "c7a0c343479a2ece322055e728b81fc390d8ea45b6af5a19b3d6d57dbf3d9402",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.0528.npk",
+   "size": 47916534,
+   "sha256": "6154ad2e8f141ac3d50467a31ac29ed7d266821c8bf9c7625b612c8b5c77c458",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.18.0528",
+     "notes": "- The space-reclaiming worker waits its turn for the filesystems asleep"
+    },
     {
      "version": "2026.12.18.0440",
      "notes": "- The program cache drops an entry once; a program's bss is zeroed at its start again"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.30.0217",
      "notes": "- Take the idle processor's wake-up interrupt out again"
-    },
-    {
-     "version": "2026.11.29.2305",
-     "notes": "- A 6 MB TCP receive window; prof.py keeps its sample count"
     }
    ],
    "icon": "icons/nova.png",
