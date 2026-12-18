@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.18.0528",
+   "version": "2026.12.18.0632",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.0528.npk",
-   "size": 47916534,
-   "sha256": "6154ad2e8f141ac3d50467a31ac29ed7d266821c8bf9c7625b612c8b5c77c458",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.0632.npk",
+   "size": 47916818,
+   "sha256": "050e8ac327ad912a10f88647bf897f4e7f56e6873d58149e7254e0272265d3ae",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.18.0632",
+     "notes": "- ext2 frees a removed file that is mostly holes by pieces too"
+    },
     {
      "version": "2026.12.18.0528",
      "notes": "- The space-reclaiming worker waits its turn for the filesystems asleep"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.30.0319",
      "notes": "- An fd number is chosen and filled in at once; pread keeps the file it found"
-    },
-    {
-     "version": "2026.11.30.0217",
-     "notes": "- Take the idle processor's wake-up interrupt out again"
     }
    ],
    "icon": "icons/nova.png",
