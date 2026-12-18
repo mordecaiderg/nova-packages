@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.18.2024",
+   "version": "2026.12.18.2119",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.2024.npk",
-   "size": 47919345,
-   "sha256": "fe9323dd7401f9da7b8567d16ca338810cde0fd3083676dc025b6b98541601aa",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.2119.npk",
+   "size": 47920629,
+   "sha256": "3ff9ed7d0bf4969722f56c1b93e97ef8217b29f1beaa257f11c496bfd714af5f",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.18.2119",
+     "notes": "- ext2 lets readers in for a write piece's whole way to the drive, its bookkeeping too"
+    },
     {
      "version": "2026.12.18.2024",
      "notes": "- Readers come into the filesystems beside a write whose data is on its way to the drive"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.01.2238",
      "notes": "- The desktop lists ~/Desktop when a name in it changed, not every second"
-    },
-    {
-     "version": "2026.12.01.0415",
-     "notes": "- wget ends on an answer without a Content-Length"
     }
    ],
    "icon": "icons/nova.png",
