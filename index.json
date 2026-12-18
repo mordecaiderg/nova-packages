@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.18.0651",
+   "version": "2026.12.18.0738",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.0651.npk",
-   "size": 47918257,
-   "sha256": "9aad2ffcdd24916a12856bd6339ed10cf115ce6615a3cda3a96b0e80d7a1b220",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.18.0738.npk",
+   "size": 47922298,
+   "sha256": "be9ae63c44da28f50b2c96ca4e084d4ecbb926e19fd9679e6691588b714ffd39",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.18.0738",
+     "notes": "- Lookups the kernel keeps the answers to, and plain seeks, wait for no filesystem"
+    },
     {
      "version": "2026.12.18.0651",
      "notes": "- The profiler counts the filesystems' lock by the process's name"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.01.0330",
      "notes": "- fork holds libc's lock: a child of a program with busy threads goes on"
-    },
-    {
-     "version": "2026.11.30.0338",
-     "notes": "- The idle processor's wake-up interrupt is back"
     }
    ],
    "icon": "icons/nova.png",
