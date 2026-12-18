@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.17.2218",
+   "version": "2026.12.17.2300",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.17.2218.npk",
-   "size": 47904432,
-   "sha256": "5de6f04b6ae82986c0e6e8d2db23537ad3de6cadd8d1b19a4f13391c410c79dd",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.17.2300.npk",
+   "size": 47908930,
+   "sha256": "6ed23d51830b5d94fbf1ae092a34e214d47ed18037f6f35b74966839d4044439",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.17.2300",
+     "notes": "- The profiler times the tick's parts and the wait at a filesystem call's end"
+    },
     {
      "version": "2026.12.17.2218",
      "notes": "- ext2 gives a large removed file's space back by pieces, in the background"
@@ -968,10 +972,6 @@
     {
      "version": "2026.11.29.0713",
      "notes": "- A write to a shared page mprotect made read-only is refused; one read-only at a fork is copied"
-    },
-    {
-     "version": "2026.11.29.0646",
-     "notes": "- ext2check.py: a folder with a name in it twice is a problem"
     }
    ],
    "icon": "icons/nova.png",
