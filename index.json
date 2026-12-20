@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.20.2115",
+   "version": "2026.12.20.2212",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.20.2115.npk",
-   "size": 47949647,
-   "sha256": "d22a3e763afa8555fdf783893e257b62d17c028d57775f4507b556a3f0684f65",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.20.2212.npk",
+   "size": 47953272,
+   "sha256": "3be0b606f6b8c74b737102c1cf42644fea722dff249ffe46fde84ffb2e5397fc",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.20.2212",
+     "notes": "- An internet socket's receive goes without the kernel lock; writes make way for any waiting call"
+    },
     {
      "version": "2026.12.20.2115",
      "notes": "- A write with no run of blocks lets readers in too"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.04.0429",
      "notes": "- Received frames get buffers of Nova's own, 32768 on a big machine"
-    },
-    {
-     "version": "2026.12.04.0310",
-     "notes": "- The desktop no longer asks the disk four times a second whether Wine is an app"
     }
    ],
    "icon": "icons/nova.png",
