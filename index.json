@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.20.0320",
+   "version": "2026.12.20.0527",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.20.0320.npk",
-   "size": 47934451,
-   "sha256": "3af7135a744eb79047e0b2e718cc52479173533cd5fe1a699ada9cc5c02dd873",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.20.0527.npk",
+   "size": 47936163,
+   "sha256": "45188491f08f8625cd86410490d1619195e23df6fca8c3d1def39d33fd3842b9",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.20.0527",
+     "notes": "- The I225's interrupt is set up by MSI-X as Linux does, and the driver says whether it comes"
+    },
     {
      "version": "2026.12.20.0320",
      "notes": "- A profile no longer makes the lock waits and slow sleeps it then shows"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.04.0011",
      "notes": "- A short burst of work gets a processor ahead of long computing"
-    },
-    {
-     "version": "2026.12.03.0414",
-     "notes": "- Wine 11.0-42: a window's picture is put together again when a page is hidden or shown"
     }
    ],
    "icon": "icons/nova.png",
