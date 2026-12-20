@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.20.1908",
+   "version": "2026.12.20.2115",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.20.1908.npk",
-   "size": 47949513,
-   "sha256": "895716de7dccb5966b8c21a49b9cfbca3a74b39735e9f7392f19f7162009a50c",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.20.2115.npk",
+   "size": 47949647,
+   "sha256": "d22a3e763afa8555fdf783893e257b62d17c028d57775f4507b556a3f0684f65",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.20.2115",
+     "notes": "- A write with no run of blocks lets readers in too"
+    },
     {
      "version": "2026.12.20.1908",
      "notes": "- A profile's end logs what a write spent alone; mappings wait only over shared file pages"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.04.0310",
      "notes": "- The desktop no longer asks the disk four times a second whether Wine is an app"
-    },
-    {
-     "version": "2026.12.04.0217",
-     "notes": "- The card's report says why a poll left frames in the ring"
     }
    ],
    "icon": "icons/nova.png",
