@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.20.0727",
+   "version": "2026.12.20.1908",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.20.0727.npk",
-   "size": 47944691,
-   "sha256": "715e22849da05d0f5d6d5a6a49a79a88a94705f9a01ae873dee3534a6144ad57",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.20.1908.npk",
+   "size": 47949513,
+   "sha256": "895716de7dccb5966b8c21a49b9cfbca3a74b39735e9f7392f19f7162009a50c",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.20.1908",
+     "notes": "- A profile's end logs what a write spent alone; mappings wait only over shared file pages"
+    },
     {
      "version": "2026.12.20.0727",
      "notes": "- A mapping learns its file's size without entering the filesystems; ext2 keeps 16 block bitmaps"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.04.0217",
      "notes": "- The card's report says why a poll left frames in the ring"
-    },
-    {
-     "version": "2026.12.04.0152",
-     "notes": "- igc: a receive ring of 4096 frames, and the longest it went unread in the log"
     }
    ],
    "icon": "icons/nova.png",
