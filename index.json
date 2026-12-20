@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.20.0625",
+   "version": "2026.12.20.0727",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.20.0625.npk",
-   "size": 47937602,
-   "sha256": "0ec61e0ad8e3bae89fd4aa99f67b7826051a36cc147ee51c939fecb7696c7f58",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.20.0727.npk",
+   "size": 47944691,
+   "sha256": "715e22849da05d0f5d6d5a6a49a79a88a94705f9a01ae873dee3534a6144ad57",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.20.0727",
+     "notes": "- A mapping learns its file's size without entering the filesystems; ext2 keeps 16 block bitmaps"
+    },
     {
      "version": "2026.12.20.0625",
      "notes": "- A write takes its blocks first, alone, and then only writes, readers beside it to its end"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.04.0152",
      "notes": "- igc: a receive ring of 4096 frames, and the longest it went unread in the log"
-    },
-    {
-     "version": "2026.12.04.0104",
-     "notes": "- Take the burst priority back out: it was slower on a real PC"
     }
    ],
    "icon": "icons/nova.png",
