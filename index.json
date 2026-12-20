@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-42",
+   "version": "11.0-43",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-42.npk",
-   "size": 151844481,
-   "sha256": "23cdac5d88a121df9581e51e6eaa04353ae4514fe2f9288ca72d8fbef4107087",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-43.npk",
+   "size": 151843287,
+   "sha256": "c1ee94ad0b24302fa7eca537f7bdbb7cd8f292c10cd2619058f1abb9cc260528",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-43",
+     "notes": "- Looking a file up by a name in another case than its own, or one that isn't there, no longer lists the whole folder: Nova (2026.12.20 or later) finds the name itself. Steam asks for thousands of such names as its pages load, and the listings were a tenth of Wine's processor time there. On an older Nova it works as before."
+    },
     {
      "version": "11.0-42",
      "notes": "- Steam's tabs no longer show the page of the tab before (a second click on the tab put it right), which happened while a download kept the processors busy. A program's pages are child windows drawn by another of its processes; the picture in the window was put together only when one of them was drawn, from the pages showing at that moment, and a page hidden or shown a moment later changed nothing on the screen. Nova's Vulkan now looks every 60 ms whether a page was hidden or shown and puts the window's picture together again when one was. Not yet seen on a PC (QEMU has no graphics card to try it with)."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-14",
      "notes": "- Text drawn with DirectWrite shows: Steam's windows (and other programs built on Chromium) had no letters in them."
-    },
-    {
-     "version": "11.0-13",
-     "notes": "- DirectX programs get the system memory they ask for: the graphics driver thought only a few megabytes were free. Steam ended just after signing in because of it."
     }
    ]
   }
