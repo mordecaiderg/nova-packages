@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-44",
+   "version": "11.0-45",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-44.npk",
-   "size": 151877648,
-   "sha256": "2babe46d95bfb21dd8e5b8914b24f4f11b04ccefee2955c6c635ff2a6f40a51f",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-45.npk",
+   "size": 151879399,
+   "sha256": "7b11cfac5a5fd4fc32e82c1944455fe16e77c2ef7c7676c8f9ec97706ce98ffa",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-45",
+     "notes": "- A window put into Nova's dock is minimized for its Windows program too, as its own minimize button would make it, and comes back for it when it comes out of the dock. A program that shows such a window by itself brings it out of the dock: with Steam in the dock, choosing Library or Store in its tray icon's menu did what was asked and showed nothing. Needs Nova 2026.12.26.1758 or later (it tells a program its window went into the dock, and lets it ask for it back); on an older Nova it is as it was.\n- Steam's menu from its tray icon, with Steam in the dock, closes at a click on the desktop: 11.0-44 closed only a menu of Windows' own there, and Steam draws its own."
+    },
     {
      "version": "11.0-44",
      "notes": "- Steam's notifications stack one on another again: with several up, only the lowest was moved down to the screen's bottom edge, and the others hung 110 pixels above it with a gap between (the work area Windows programs are told ends that far above the screen's edge). The ones stacked on it go down with it, and stay so as they slide into a place one left.\n- Steam's menu from its tray icon, with Steam minimized into the dock: it is drawn at once (it was black until the pointer came over it), and a click on the desktop closes it. Needs Nova 2026.12.26 or later, which shows a popup on the screen by itself when its window isn't there; on an older Nova it is as it was.\n- `novamode toasts` and `novamode tray SECONDS window` (tests/wine.sh) try both; `ports/wine/novaprog.sh` builds these small programs (the test ran a month-old novamode without it)."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-16",
      "notes": "- 32-bit games drawn with DirectX show their picture: they were a black window (Crazy Taxi from Steam plays now).\n- A game that asks for a screen size smaller than the screen goes fullscreen with its picture stretched to fit, instead of stopping when it changes the size.\n- Steam's store page no longer blinks when the window around it redraws, and tooltips show their text.\n- Programs that ask for Arial, Times New Roman, Courier New, Segoe UI or Verdana get Nova's Liberation fonts in their place: text in Steam's pages was missing where it fell back to them."
-    },
-    {
-     "version": "11.0-15",
-     "notes": "- Steam's store page no longer blinks: a window inside a window (the store is one) shows its picture where it is, not over the window's corner. Needs the Nova update published with it.\n- Menus and drop-down lists drawn by the graphics card (Steam's) show their picture instead of a blank box.\n- No more small white window named Explorer.exe: Wine's stand-in for a system tray isn't shown (Nova has no tray yet)."
     }
    ]
   }
