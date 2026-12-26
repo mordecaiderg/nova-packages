@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.22.0255",
+   "version": "2026.12.22.0358",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.22.0255.npk",
-   "size": 47953992,
-   "sha256": "bc4f024f6ec3c6c8133ef4d02d5ea085a83b6178abdc1938731e44ee76a46976",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.22.0358.npk",
+   "size": 47954599,
+   "sha256": "a9abd4e35532dcea4a367d70f8610115a6fea814b37e4205914a6046fc63298d",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.22.0358",
+     "notes": "- A socket's poll reads its state without the network's lock; UDP receives go without the kernel lock"
+    },
     {
      "version": "2026.12.22.0255",
      "notes": "- Calls that aren't writes go before waiting writes; the desktop's processor leaves frames to the others"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.17.0607",
      "notes": "- chdir runs its lookups without the kernel lock, like stat"
-    },
-    {
-     "version": "2026.12.17.0347",
-     "notes": "- Kernel locking: scheduler lock, lock-free pipes/futexes/sockets/threads, filesystem lock split, waitpid and exit off the big lock (#2)"
     }
    ],
    "icon": "icons/nova.png",
