@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.26.2136",
+   "version": "2026.12.26.2210",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.26.2136.npk",
-   "size": 47961856,
-   "sha256": "620f17d9e7c5e1bfad80b9eca050c7ee2d7af15185c03c55cdbd5e94adf0c8c5",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.26.2210.npk",
+   "size": 47961712,
+   "sha256": "250a54488ecba41406672ad0d3ec18d6c28bb11847591c96e9f7722a66855ca9",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.26.2210",
+     "notes": "- A small write takes its turn as any other call, not as a download's"
+    },
     {
      "version": "2026.12.26.2136",
      "notes": "- A long read goes in pieces and stands back for a call that wants the filesystems alone"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.17.2117",
      "notes": "- A long write goes in 64 KiB pieces while readers wait for the filesystems"
-    },
-    {
-     "version": "2026.12.17.2037",
-     "notes": "- ext2 writes a changed pointer block once a write, not once a block\n- smp.c: the comment on halted disk waits says what was really seen"
     }
    ],
    "icon": "icons/nova.png",
