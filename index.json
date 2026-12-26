@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-43",
+   "version": "11.0-44",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-43.npk",
-   "size": 151843287,
-   "sha256": "c1ee94ad0b24302fa7eca537f7bdbb7cd8f292c10cd2619058f1abb9cc260528",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-44.npk",
+   "size": 151877648,
+   "sha256": "2babe46d95bfb21dd8e5b8914b24f4f11b04ccefee2955c6c635ff2a6f40a51f",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-44",
+     "notes": "- Steam's notifications stack one on another again: with several up, only the lowest was moved down to the screen's bottom edge, and the others hung 110 pixels above it with a gap between (the work area Windows programs are told ends that far above the screen's edge). The ones stacked on it go down with it, and stay so as they slide into a place one left.\n- Steam's menu from its tray icon, with Steam minimized into the dock: it is drawn at once (it was black until the pointer came over it), and a click on the desktop closes it. Needs Nova 2026.12.26 or later, which shows a popup on the screen by itself when its window isn't there; on an older Nova it is as it was.\n- `novamode toasts` and `novamode tray SECONDS window` (tests/wine.sh) try both; `ports/wine/novaprog.sh` builds these small programs (the test ran a month-old novamode without it)."
+    },
     {
      "version": "11.0-43",
      "notes": "- Looking a file up by a name in another case than its own, or one that isn't there, no longer lists the whole folder: Nova (2026.12.20 or later) finds the name itself. Steam asks for thousands of such names as its pages load, and the listings were a tenth of Wine's processor time there. On an older Nova it works as before."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-15",
      "notes": "- Steam's store page no longer blinks: a window inside a window (the store is one) shows its picture where it is, not over the window's corner. Needs the Nova update published with it.\n- Menus and drop-down lists drawn by the graphics card (Steam's) show their picture instead of a blank box.\n- No more small white window named Explorer.exe: Wine's stand-in for a system tray isn't shown (Nova has no tray yet)."
-    },
-    {
-     "version": "11.0-14",
-     "notes": "- Text drawn with DirectWrite shows: Steam's windows (and other programs built on Chromium) had no letters in them."
     }
    ]
   }
