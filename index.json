@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.26.1835",
+   "version": "2026.12.26.1904",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.26.1835.npk",
-   "size": 47956844,
-   "sha256": "1daf4a1e155e2154f96e77a053f11824476892a027f746f906c30b2b13c56f56",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.26.1904.npk",
+   "size": 47957478,
+   "sha256": "5d974913c0aca0e36a8826889903e42b1e4eb7f1f5fadec5a8ea3fe739dba777",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.26.1904",
+     "notes": "- A screen for shutting down, drawn until the power goes"
+    },
     {
      "version": "2026.12.26.1835",
      "notes": "- A shutdown ends the programs before it closes the filesystems"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.17.1815",
      "notes": "- The profiler times sleeps for the filesystems' lock and its holds alone\n- chdir runs its lookups without the kernel lock again"
-    },
-    {
-     "version": "2026.12.17.1723",
-     "notes": "- A mapped file's read leaves the file's position alone, inside the read"
     }
    ],
    "icon": "icons/nova.png",
