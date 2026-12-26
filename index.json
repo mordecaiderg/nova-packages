@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.26.1729",
+   "version": "2026.12.26.1758",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.26.1729.npk",
-   "size": 47954754,
-   "sha256": "5003dc6139bf8dfacacab939de658ef702894a31465561c22c4f8e7c0e792d68",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.26.1758.npk",
+   "size": 47955694,
+   "sha256": "9522e7343fda4c273ca3ee6bb527cf92efcce78a1ac5d089ff437823f72641ff",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.26.1758",
+     "notes": "- A window in the dock is minimized for its program, which can bring it back: SYS_WIN_RESTORE"
+    },
     {
      "version": "2026.12.26.1729",
      "notes": "- Stacked notifications stay together; a popup whose window isn't on the screen stands by itself"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.17.0650",
      "notes": "- chdir goes back to how it was: as a call window it broke Steam"
-    },
-    {
-     "version": "2026.12.17.0609",
-     "notes": "- Nova's version is its last commit's time in UTC"
     }
    ],
    "icon": "icons/nova.png",
