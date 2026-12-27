@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-49",
+   "version": "11.0-50",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-49.npk",
-   "size": 151879157,
-   "sha256": "d44736010e51ab08b01d8e37f67ea88ded1868b031a528375a9297cd6ec085ef",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-50.npk",
+   "size": 151880407,
+   "sha256": "68e32ccc826237726d7fdd7cf2714844027e807d2e306be0e2274e629d4bfb64",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-50",
+     "notes": "- A Vulkan semaphore or fence keeps as many unfinished submissions as it is given (up to 4096) instead of 16: with 16 waiting, the next submission yielded in a loop until the oldest was done, and Unreal Engine 5 signals one timeline semaphore from every submission, over a hundred a frame. In Satisfactory that loop was half the submitting thread's time. Not seen yet what it does to the frame rate."
+    },
     {
      "version": "11.0-49",
      "notes": "- The Vulkan driver no longer flushes the processor's caches over its descriptor tables and shader heap before each submission: Nova's backend for NVIDIA's driver marks the card's memory coherent, as NVK's own backend does for every card in a PC. In Satisfactory (the owner's PC, a profile) that flush was more than half the time of the thread that submits, which was busy nine tenths of the time. Not seen yet what it does to the frame rate."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-21",
      "notes": "- Windows programs see the PC's processors: their number, name and real speed (the registry's `CentralProcessor` keys were missing altogether, and the speed Wine would have given was a made-up 1000 MHz). Programs that tell the time from the processor's counter depend on it."
-    },
-    {
-     "version": "11.0-20",
-     "notes": "- Steam's notifications no longer flash in the middle of the screen when one arrives while Steam's own window is closed or minimized (a game starting): they go in the corner with another of Steam's windows, or are left out when it has none.\n- Gunfire Reborn does not play yet after all: 11.0-19's fix is right, but the game's protection still ends it most of the time."
     }
    ]
   }
