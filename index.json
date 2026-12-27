@@ -842,17 +842,49 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.26.2210",
+   "version": "2026.12.27.0713",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.26.2210.npk",
-   "size": 47961712,
-   "sha256": "250a54488ecba41406672ad0d3ec18d6c28bb11847591c96e9f7722a66855ca9",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.27.0713.npk",
+   "size": 47966675,
+   "sha256": "0ffab2722b1eb3f046f63dc5ce57eacfd854bfd1390d9883fe1fe99d9a41e55d",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.27.0713",
+     "notes": "- ntsync says in the log who opened it and how much it was used; tests/wine.sh asks for it"
+    },
+    {
+     "version": "2026.12.27.0653",
+     "notes": "- A process may ask for up to 65536 open files; Wine's build turns ntsync on"
+    },
+    {
+     "version": "2026.12.27.0651",
+     "notes": "- /dev/ntsync: Windows' semaphores, mutexes and events in the kernel, for Wine"
+    },
+    {
+     "version": "2026.12.27.0559",
+     "notes": "- A sync keeps as many pending submissions as it is given, not 16"
+    },
+    {
+     "version": "2026.12.27.0536",
+     "notes": "- The card's memory is coherent for NVK: no cache flush before each submission"
+    },
+    {
+     "version": "2026.12.27.0449",
+     "notes": "- NVK lists host memory before the card's window, as NVIDIA's driver does"
+    },
+    {
+     "version": "2026.12.27.0439",
+     "notes": "- NVK lists host memory once more as plainly visible and coherent, which Unreal 5 wants for bindless"
+    },
+    {
+     "version": "2026.12.26.2315",
+     "notes": "- NVK says when a shader names a set its layout hasn't got, and goes on: to find why Satisfactory stops"
+    },
     {
      "version": "2026.12.26.2210",
      "notes": "- A small write takes its turn as any other call, not as a download's"
@@ -940,38 +972,6 @@
     {
      "version": "2026.12.18.0738",
      "notes": "- Lookups the kernel keeps the answers to, and plain seeks, wait for no filesystem"
-    },
-    {
-     "version": "2026.12.18.0651",
-     "notes": "- The profiler counts the filesystems' lock by the process's name"
-    },
-    {
-     "version": "2026.12.18.0632",
-     "notes": "- ext2 frees a removed file that is mostly holes by pieces too"
-    },
-    {
-     "version": "2026.12.18.0528",
-     "notes": "- The space-reclaiming worker waits its turn for the filesystems asleep"
-    },
-    {
-     "version": "2026.12.18.0440",
-     "notes": "- The program cache drops an entry once; a program's bss is zeroed at its start again"
-    },
-    {
-     "version": "2026.12.18.0304",
-     "notes": "- The network card's frames are taken without the kernel lock"
-    },
-    {
-     "version": "2026.12.17.2300",
-     "notes": "- The profiler times the tick's parts and the wait at a filesystem call's end"
-    },
-    {
-     "version": "2026.12.17.2218",
-     "notes": "- ext2 gives a large removed file's space back by pieces, in the background"
-    },
-    {
-     "version": "2026.12.17.2117",
-     "notes": "- A long write goes in 64 KiB pieces while readers wait for the filesystems"
     }
    ],
    "icon": "icons/nova.png",
