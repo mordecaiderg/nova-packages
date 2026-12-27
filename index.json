@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-50",
+   "version": "11.0-51",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-50.npk",
-   "size": 151880407,
-   "sha256": "68e32ccc826237726d7fdd7cf2714844027e807d2e306be0e2274e629d4bfb64",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-51.npk",
+   "size": 151874590,
+   "sha256": "028c2e825dc4d8b7f2ee0e093082ed7e018aadf1bff05174fb0a170aaf610c03",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-51",
+     "notes": "- Windows programs' threads wait for and signal each other in Nova's kernel (`/dev/ntsync`, Nova 2026.12.27 and later) instead of through a request to wineserver each time: events, semaphores and mutexes. Wine's own code for Linux's ntsync device, switched on. On an older Nova it goes through the server as before. Seen in tests/wine.sh (about 2,500 objects and 1,000 waits a session); not seen yet with Steam or a game."
+    },
     {
      "version": "11.0-50",
      "notes": "- A Vulkan semaphore or fence keeps as many unfinished submissions as it is given (up to 4096) instead of 16: with 16 waiting, the next submission yielded in a loop until the oldest was done, and Unreal Engine 5 signals one timeline semaphore from every submission, over a hundred a frame. In Satisfactory that loop was half the submitting thread's time. Not seen yet what it does to the frame rate."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-22",
      "notes": "- Gunfire Reborn plays: its protection no longer takes the game for one being debugged and ends it. A program asking for its thread's debug registers (where a debugger keeps hardware breakpoints) was handed back whatever its memory held; they now read as zero, as they are."
-    },
-    {
-     "version": "11.0-21",
-     "notes": "- Windows programs see the PC's processors: their number, name and real speed (the registry's `CentralProcessor` keys were missing altogether, and the speed Wine would have given was a made-up 1000 MHz). Programs that tell the time from the processor's counter depend on it."
     }
    ]
   }
