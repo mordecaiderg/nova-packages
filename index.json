@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-47",
+   "version": "11.0-48",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-47.npk",
-   "size": 151879434,
-   "sha256": "d48289a599bb51291874bd3f68d440b751f725fb14b1ad912730ffea30c650fe",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-48.npk",
+   "size": 151879187,
+   "sha256": "ca3374591d390317b09e1babeb237aaa463fda8b2ffd9a6e46f49fb2ec19c95a",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-48",
+     "notes": "- The Vulkan driver (NVK) lists its kinds of memory in the order NVIDIA's own driver does: the card's memory, then ordinary host memory (plain, then cached), and last the card's memory seen through its small window (256 MiB for every program). A program that asks only for memory the processor can see takes the first kind that fits, which was the window: Satisfactory with `-vulkan` (11.0-47) ran the window out as it loaded its menu (\"vkMapMemory failed\", and in `/var/log/nvidia.log` \"can't alloc VA space for mapping\"). Changes which memory every Vulkan and DirectX program gets. Not seen yet on a graphics card."
+    },
     {
      "version": "11.0-47",
      "notes": "- The Vulkan driver (NVK) lists one more kind of memory, the card's ordinary host memory once more as plainly \"host visible, coherent\". Unreal Engine 5 asks for a kind with exactly those two properties before it will use its \"bindless\" way of handing resources to the card, and games whose shaders exist only in that form (Satisfactory with `-vulkan`) then stopped with \"Trying to RegisterUniformBuffers but bindless is not supported!\". NVIDIA's own driver lists it. Not seen yet whether the game then starts."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-19",
      "notes": "- A program signed with a certificate that has since expired is still found properly signed, as on Windows: the time stamped into its signature is what counts. Gunfire Reborn ended a few seconds into a level over this; it plays now."
-    },
-    {
-     "version": "11.0-18",
-     "notes": "- Steam's notifications really are popups in the screen's corner now: 11.0-17 looked for the wrong mark on them, and they still came up as windows in the middle of the screen."
     }
    ]
   }
