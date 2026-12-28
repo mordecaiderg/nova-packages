@@ -842,17 +842,25 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.27.0713",
+   "version": "2026.12.28.0747",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.27.0713.npk",
-   "size": 47966675,
-   "sha256": "0ffab2722b1eb3f046f63dc5ce57eacfd854bfd1390d9883fe1fe99d9a41e55d",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.28.0747.npk",
+   "size": 47972748,
+   "sha256": "44d22d28d2c85eba52591ce782122d89ef8ad90505f13e7e0799002b129dde08",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.28.0747",
+     "notes": "- A profile's end says how long each thread was off a processor, and asleep in what"
+    },
+    {
+     "version": "2026.12.28.0253",
+     "notes": "- NVK is given the card's ZCULL parameters, so its coarse depth test is used"
+    },
     {
      "version": "2026.12.27.0713",
      "notes": "- ntsync says in the log who opened it and how much it was used; tests/wine.sh asks for it"
@@ -964,14 +972,6 @@
     {
      "version": "2026.12.18.2119",
      "notes": "- ext2 lets readers in for a write piece's whole way to the drive, its bookkeeping too"
-    },
-    {
-     "version": "2026.12.18.2024",
-     "notes": "- Readers come into the filesystems beside a write whose data is on its way to the drive"
-    },
-    {
-     "version": "2026.12.18.0738",
-     "notes": "- Lookups the kernel keeps the answers to, and plain seeks, wait for no filesystem"
     }
    ],
    "icon": "icons/nova.png",
