@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-52",
+   "version": "11.0-53",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-52.npk",
-   "size": 151874318,
-   "sha256": "79b1c7dea0ee692f21a7c87d66241ad2662650f2b8a33762f76f255e9d91dc85",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-53.npk",
+   "size": 151874430,
+   "sha256": "3f1670b2732dca028733e8c3a597aa985aa50c73b3e114d5477de81907098e86",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-53",
+     "notes": "- A wait for the graphics card (a Vulkan fence or semaphore) looks again and again for its first 3 ms instead of going to sleep after a few looks: Nova's shortest sleep is a millisecond or two, and every wait the card didn't end at once cost that, with the card idle meanwhile. Satisfactory's presenting thread slept so eleven times a frame, 19.5 of 30 seconds. Costs some processor time while waiting. Not seen yet what it does to the frame rate."
+    },
     {
      "version": "11.0-52",
      "notes": "- The Vulkan driver (NVK) is given the card's ZCULL parameters, as Linux's kernel gives them, so it uses the card's coarse depth test, which throws hidden triangles away early; without them it was off. For depth-only pictures (shadow maps). `NOVA_NVK_ZCULL=0` in the environment leaves it off; the driver says `nvk (Nova): ZCULL on` or `off` as it starts. Not seen yet on a graphics card."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-24",
      "notes": "- Steam no longer stalls or ends when a game it started is closed: it stayed at \"uploading 100%\" for the cloud save, then went away minutes later. It called a graphics function Wine did not have."
-    },
-    {
-     "version": "11.0-23",
-     "notes": "- Games that turn the camera with the mouse work: while a game hides the cursor and keeps it in its window, Nova's pointer is locked there and the mouse's own movement goes to the game (the cursor used to stay visible and the camera jumped). A cursor a program hides is hidden.\n- Keys, clicks and mouse movement reach Windows programs as they happen. They used to be picked up only ten times a second."
     }
    ]
   }
