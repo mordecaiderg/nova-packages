@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-53",
+   "version": "11.0-54",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-53.npk",
-   "size": 151874430,
-   "sha256": "3f1670b2732dca028733e8c3a597aa985aa50c73b3e114d5477de81907098e86",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-54.npk",
+   "size": 151874371,
+   "sha256": "2fc569e028a165266134fc5cd250ac0b666e8225eafe4b97890d44081fa27d8f",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-54",
+     "notes": "- 11.0-53's change to waits for the graphics card is taken back: with it the mouse's clicks no longer reached the game, nor Steam while the game was open (the owner's PC). The game presented 38 frames a second with it, 26 without: the gain is real, the way to it has to be another."
+    },
     {
      "version": "11.0-53",
      "notes": "- A wait for the graphics card (a Vulkan fence or semaphore) looks again and again for its first 3 ms instead of going to sleep after a few looks: Nova's shortest sleep is a millisecond or two, and every wait the card didn't end at once cost that, with the card idle meanwhile. Satisfactory's presenting thread slept so eleven times a frame, 19.5 of 30 seconds. Costs some processor time while waiting. Not seen yet what it does to the frame rate."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-25",
      "notes": "- A Windows program's window knows it is the active one when Nova gives it the keyboard because another program's window closed. Steam's library went on showing Stop after a game was closed, until it was clicked: its page was asleep, never told the window was in front again."
-    },
-    {
-     "version": "11.0-24",
-     "notes": "- Steam no longer stalls or ends when a game it started is closed: it stayed at \"uploading 100%\" for the cloud save, then went away minutes later. It called a graphics function Wine did not have."
     }
    ]
   }
