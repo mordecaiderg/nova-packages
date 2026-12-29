@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-66",
+   "version": "11.0-67",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-66.npk",
-   "size": 151867683,
-   "sha256": "db3e958b5c2be608a26a8640089d00b40f0c351409556c39b0280c274329c9c8",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-67.npk",
+   "size": 151868246,
+   "sha256": "66e32e2364641c23458b970d3b7536c592d022533e9127be2307d9464d0dff0d",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-67",
+     "notes": "- The Vulkan driver's timing of every submission (11.0-58, 11.0-59) is off unless `NOVA_NVK_TIMING=1` is in the environment. It was on for every Unreal Engine program using Vulkan itself, and its thread kept a processor busy."
+    },
     {
      "version": "11.0-66",
      "notes": "- The graphics driver keeps at most 128 MiB of a process's mappable memory in the card; what is asked for beyond that is the host's memory, which the card reads as well. The card's memory reaches a program through a 256 MiB window shared by all programs, and the driver's own command and upload memory was all of that kind: with 11.0-65 (VKD3D-Proton's descriptor heaps kept out, as its log confirmed) Satisfactory under Direct3D 12 held its main menu and filled the window as it loaded a game, from the driver's side alone. A line in the log says when a process reaches the limit, and the backend's error lines now say what was being allocated or mapped. Not yet seen with the game."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-38",
      "notes": "- Windows programs' tray icons go in Nova's tray, at the top bar's right (Nova 2026.11.27 or later): their picture and tip; a click, double click or right-click goes to the program as on Windows. Steam's icon brings its window back on a click and shows its menu on a right-click.\n- A program's popup menu or notification with no window of Nova's under it (Steam's menu from its tray icon, its window closed) is shown on the screen by itself; a click elsewhere closes the menu.\n- `novamode tray` puts an icon in the tray and shows a menu on its right-click.\n- Seen in the test machine with `novamode tray`; not yet with Steam on the owner's PC."
-    },
-    {
-     "version": "11.0-37",
-     "notes": "- A picture drawn before its window was there is shown as soon as the window is. It waited for the program's next picture of anything, and a program with nothing to draw (Steam, idle) kept a notification empty for a moment. The thread that reads a program's window events now looks every 5 ms while a picture is kept. Not testable without a graphics card; not yet seen on the owner's PC."
     }
    ]
   }
