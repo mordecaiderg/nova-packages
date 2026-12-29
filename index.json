@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-57",
+   "version": "11.0-58",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-57.npk",
-   "size": 151866520,
-   "sha256": "601b270e9d54a8acef48fd73212f649d770f92c0fce1a33a80ffaccff7dce2b3",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-58.npk",
+   "size": 151860625,
+   "sha256": "6a1a884fc83f6a2e910b1f0fa6530e752e148a63cd31b7caf749a91db4dea760",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-58",
+     "notes": "- A measuring build. For an Unreal Engine program (or with `NOVA_NVK_TIMING=1`) the Vulkan driver times every submission on the card and says every ten seconds, with its other line, how the card's time divides by what the submissions hold: copies, compute, a few draws, hundreds, thousands. A thread watches for each submission's end without sleeping, so one processor is busy with that while such a program runs. Nothing else changes."
+    },
     {
      "version": "11.0-57",
      "notes": "- A submission to the graphics card that waits for work submitted before it through the same channel is handed over at once: the card runs a channel's work in order. Until now every such wait was waited out on the processor first, so a program that chains its submissions (Unreal Engine 5) could never hand the card work ahead, and the thread that submits slept through most of every frame. `vkbench`: 40 chained submissions were handed over in 624 ms, now in 0.1 ms. `NOVA_NVK_SUBMIT_WAIT=1` waits for all as before. The driver writes a line every ten seconds of a busy program's submissions and waits (`nvk (Nova): N submissions in ...`). Not seen yet in a game.\n- The reading of uniform buffer descriptors as draws are recorded is off for every program unless `NOVA_NVK_CBUF_CPU=1` is in the environment. On for Unreal Engine (11.0-56), Satisfactory ran slower: its descriptor buffers are in the card's memory, which is slow to read from the processor, and the card's own time did not fall. Everything draws as with 11.0-54."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-29",
      "notes": "- Each piece of graphics memory a program takes is no longer handed to a device file that is closed again at once (a step for sharing memory, which Nova doesn't do): about a millisecond and a half of every other program waiting, each time. Steam made a thousand such requests a minute."
-    },
-    {
-     "version": "11.0-28",
-     "notes": "- A program whose pictures are shown by another of its processes, with smaller views over the main one (Steam), no longer takes and gives back memory the size of its window for every frame, nor fills it a pixel at a time: less work for each frame Steam shows.\n- The kernel log gets a line for every 600 frames a program shows through the graphics card, with how long their parts took."
     }
    ]
   }
