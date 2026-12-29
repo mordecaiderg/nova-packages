@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-67",
+   "version": "11.0-68",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-67.npk",
-   "size": 151868246,
-   "sha256": "66e32e2364641c23458b970d3b7536c592d022533e9127be2307d9464d0dff0d",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-68.npk",
+   "size": 151886031,
+   "sha256": "31b39170b7900c3aeef3873d01db23012696f907c3caa3483f3f6d1b5e6cac97",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-68",
+     "notes": "- The window Nova brings to the front is put on top in Windows' own order of windows too. Every main window is at the same place for Windows, so that order alone says which window is under the cursor, and nothing moved a window up in it when Nova gave it the keyboard: with a game running, Steam's windows in front of it took no clicks, left or right (they ask which window is under the cursor first), and the game hovered whatever the pointer passed in Steam. Seen on the owner's PC with Satisfactory (`novamode styles` listed the game above Steam while Steam was the foreground window) and made to happen in the test machine (`novamode cover` and `novamode clicks`, now part of tests/wine.sh). Not yet seen with Steam itself."
+    },
     {
      "version": "11.0-67",
      "notes": "- The Vulkan driver's timing of every submission (11.0-58, 11.0-59) is off unless `NOVA_NVK_TIMING=1` is in the environment. It was on for every Unreal Engine program using Vulkan itself, and its thread kept a processor busy."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-39",
      "notes": "- A menu opened from a tray icon closes when you click the desktop, the top bar or another program, as on Windows: Steam's (which Steam draws itself) stayed open. The click makes no Windows program the active one and takes the menu's hold on the mouse away. Needs Nova 2026.11.27 (evening) or later."
-    },
-    {
-     "version": "11.0-38",
-     "notes": "- Windows programs' tray icons go in Nova's tray, at the top bar's right (Nova 2026.11.27 or later): their picture and tip; a click, double click or right-click goes to the program as on Windows. Steam's icon brings its window back on a click and shows its menu on a right-click.\n- A program's popup menu or notification with no window of Nova's under it (Steam's menu from its tray icon, its window closed) is shown on the screen by itself; a click elsewhere closes the menu.\n- `novamode tray` puts an icon in the tray and shows a menu on its right-click.\n- Seen in the test machine with `novamode tray`; not yet with Steam on the owner's PC."
     }
    ]
   }
