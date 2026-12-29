@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-59",
+   "version": "11.0-60",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-59.npk",
-   "size": 151860407,
-   "sha256": "446ac1bda14354cefecf2fd67f368ebf70fa7c320ce1ec1db6276b7320578c38",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-60.npk",
+   "size": 151863955,
+   "sha256": "bb423ba571784b2c57b65be8e02b3e9fbc1fe75ef50ed2b58c1fa9c71dd837e4",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-60",
+     "notes": "- Nova's Vulkan offers `VK_KHR_get_surface_capabilities2` (the surface's size and formats asked for through the extensible structures). VKD3D-Proton, Direct3D 12 on Vulkan, calls its command without asking whether it is there, and got a null from Wine: Satisfactory with `-dx12` ended with an access violation at address 0 on VKD3D's own thread a tenth of a second after its swap chain was made (read from `WINEDEBUG=+seh`: the registers fit that command's three arguments; that the command is the one is likely, not shown). Compiled; not yet seen with the game.\n- The Vulkan driver says on stderr (Steam's log) every error it answers a program with, and where in its source, the first hundred of a program; and what was asked for when it refuses memory. For Satisfactory with Direct3D 11, where DXVK is refused 2 MiB with the card's memory empty and nothing said why."
+    },
     {
      "version": "11.0-59",
      "notes": "- The measuring build also counts, by kind of submission, how many pixels the passes cover and how many are cleared (depth and colour), with the ten-second lines. Nothing else changes."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-31",
      "notes": "- Game controllers reach Windows programs. Each of Nova's controllers (up to four) is offered as an Xbox 360 controller, the kind games and Steam know best, whatever the pad really is: buttons, sticks, triggers and the D-pad, and rumble back to the pad. Plugging one in or out while a game runs is noticed within a second. Seen with Nova's test pad and a test program; not yet with a real pad in a real game.\n- `novapad` prints what Windows programs see of the controllers (`wine novapad 30 rumble`)."
-    },
-    {
-     "version": "11.0-30",
-     "notes": "- Steam's library shows Play again by itself after a game is closed. Steam hides its pages while a fullscreen game covers the screen and looks again only when its window is made the active one; it was made active a moment too early, while the game's window still existed for Windows, so it stayed hidden (showing Stop) until clicked. It is now told once more after the game's window has gone.\n- `novamode front` says which window Windows has in front, `novamode blink` shows a small window for a second."
     }
    ]
   }
