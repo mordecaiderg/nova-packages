@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-61",
+   "version": "11.0-62",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-61.npk",
-   "size": 151863346,
-   "sha256": "6908ffdc18cb163fc197037cff5b853a427e9ef882384b8c0aff6ee920fa7c5f",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-62.npk",
+   "size": 151864259,
+   "sha256": "91f70a7f115a66cdd92eaed6b37c203e80a1a77473a0016b8df731ae46039137",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-62",
+     "notes": "- Windows programs are no longer offered `VK_KHR_external_memory_win32` (memory shared between devices or programs by a handle). Nova's graphics driver can't hand memory out that way, and with the extension offered a shared resource's memory was allocated, then refused by Wine after the driver's yes, with nothing said: Satisfactory stopped three seconds in with \"out of memory\" under Direct3D 12 (VKD3D: \"Failed to allocate device memory (size 2097152 ...)\") and with DXVK's \"Memory allocation failed\" under Direct3D 11. DXVK and VKD3D-Proton now make such a resource without sharing; a program that really passes one to another device or program will find the handle refused. Read from the sources and the logs (the driver's own refusal lines stayed silent: it was never the one refusing); compiled, not yet seen with the game."
+    },
     {
      "version": "11.0-61",
      "notes": "- Nova's Vulkan forgets a device when it is destroyed. It kept every device it had seen with the physical device it came from, and a later device given the same address was found under the old one, whose instance had gone: making a swapchain then called a null. Satisfactory with `-dx12` makes and destroys devices to look at the card first, and stopped at Wine's \"Assertion failed ... vkCreateSwapchainKHR\" box (11.0-60 had taken it past the call at address 0, so that was the missing extension). Read from `WINEDEBUG=+seh`; compiled, not yet seen with the game."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-33",
      "notes": "- Notifications that slide in (Steam's toasts) are moved, not closed and made again at every step: they flickered, and were empty until the program drew into them again. Needs Nova 2026.11.27 or later; on an older Nova they are made again as before. Seen in the test machine with a test notification; not yet with Steam's.\n- `novamode toast` shows a notification sliding up into the corner."
-    },
-    {
-     "version": "11.0-32",
-     "notes": "- Steam's Settings window opens on a low screen. It wants to be 720 high; on a screen that is 720 high (1080 lines at 150%) Nova made it lower, Steam put it back, and the window was made again without end: over a thousand windows, the pointer stalling, none to be seen. A window whose program insists on a size Nova had to cut down is now left as it is, showing as much as fits.\n- Windows programs are told how much room a window can have on Nova (the work area: the screen less the top bar, a title bar and a margin), so that they fit their windows to it.\n- The kernel log says when the game controllers' layer starts, offers a controller to Windows programs, and when one goes.\n- `novamode tall` tries a window as high as the screen that refuses to be smaller."
     }
    ]
   }
