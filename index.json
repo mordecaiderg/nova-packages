@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-60",
+   "version": "11.0-61",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-60.npk",
-   "size": 151863955,
-   "sha256": "bb423ba571784b2c57b65be8e02b3e9fbc1fe75ef50ed2b58c1fa9c71dd837e4",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-61.npk",
+   "size": 151863346,
+   "sha256": "6908ffdc18cb163fc197037cff5b853a427e9ef882384b8c0aff6ee920fa7c5f",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-61",
+     "notes": "- Nova's Vulkan forgets a device when it is destroyed. It kept every device it had seen with the physical device it came from, and a later device given the same address was found under the old one, whose instance had gone: making a swapchain then called a null. Satisfactory with `-dx12` makes and destroys devices to look at the card first, and stopped at Wine's \"Assertion failed ... vkCreateSwapchainKHR\" box (11.0-60 had taken it past the call at address 0, so that was the missing extension). Read from `WINEDEBUG=+seh`; compiled, not yet seen with the game."
+    },
     {
      "version": "11.0-60",
      "notes": "- Nova's Vulkan offers `VK_KHR_get_surface_capabilities2` (the surface's size and formats asked for through the extensible structures). VKD3D-Proton, Direct3D 12 on Vulkan, calls its command without asking whether it is there, and got a null from Wine: Satisfactory with `-dx12` ended with an access violation at address 0 on VKD3D's own thread a tenth of a second after its swap chain was made (read from `WINEDEBUG=+seh`: the registers fit that command's three arguments; that the command is the one is likely, not shown). Compiled; not yet seen with the game.\n- The Vulkan driver says on stderr (Steam's log) every error it answers a program with, and where in its source, the first hundred of a program; and what was asked for when it refuses memory. For Satisfactory with Direct3D 11, where DXVK is refused 2 MiB with the card's memory empty and nothing said why."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-32",
      "notes": "- Steam's Settings window opens on a low screen. It wants to be 720 high; on a screen that is 720 high (1080 lines at 150%) Nova made it lower, Steam put it back, and the window was made again without end: over a thousand windows, the pointer stalling, none to be seen. A window whose program insists on a size Nova had to cut down is now left as it is, showing as much as fits.\n- Windows programs are told how much room a window can have on Nova (the work area: the screen less the top bar, a title bar and a margin), so that they fit their windows to it.\n- The kernel log says when the game controllers' layer starts, offers a controller to Windows programs, and when one goes.\n- `novamode tall` tries a window as high as the screen that refuses to be smaller."
-    },
-    {
-     "version": "11.0-31",
-     "notes": "- Game controllers reach Windows programs. Each of Nova's controllers (up to four) is offered as an Xbox 360 controller, the kind games and Steam know best, whatever the pad really is: buttons, sticks, triggers and the D-pad, and rumble back to the pad. Plugging one in or out while a game runs is noticed within a second. Seen with Nova's test pad and a test program; not yet with a real pad in a real game.\n- `novapad` prints what Windows programs see of the controllers (`wine novapad 30 rumble`)."
     }
    ]
   }
