@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-62",
+   "version": "11.0-63",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-62.npk",
-   "size": 151864259,
-   "sha256": "91f70a7f115a66cdd92eaed6b37c203e80a1a77473a0016b8df731ae46039137",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-63.npk",
+   "size": 151865460,
+   "sha256": "b70fbbb9bfc18059e31302b5241c4eb281575692f886a3f1317d6e4b72d68fa7",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-63",
+     "notes": "- A Windows program that calls address 0 gets a line in its log saying from where: `wine: thread ... called address 0; on its stack: MODULE+offset ...` with the argument registers (patch 0016). Wine gives a program null for a Vulkan command Nova hasn't got, and such a crash had no frames to read. For Satisfactory with `-dx12`, which with 11.0-62 gets past its refused allocation (so that was the shared memory) and then calls address 0 on its render thread."
+    },
     {
      "version": "11.0-62",
      "notes": "- Windows programs are no longer offered `VK_KHR_external_memory_win32` (memory shared between devices or programs by a handle). Nova's graphics driver can't hand memory out that way, and with the extension offered a shared resource's memory was allocated, then refused by Wine after the driver's yes, with nothing said: Satisfactory stopped three seconds in with \"out of memory\" under Direct3D 12 (VKD3D: \"Failed to allocate device memory (size 2097152 ...)\") and with DXVK's \"Memory allocation failed\" under Direct3D 11. DXVK and VKD3D-Proton now make such a resource without sharing; a program that really passes one to another device or program will find the handle refused. Read from the sources and the logs (the driver's own refusal lines stayed silent: it was never the one refusing); compiled, not yet seen with the game."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-34",
      "notes": "- Notifications sit in the screen's corner again. Since 11.0-32 programs are told a work area smaller than the screen, and Steam put its toasts in that area's corner: 110 pixels above the bottom of the screen and 40 from its right edge, hanging in the air. One at the work area's right or bottom edge is now carried on to the screen's. On a screen narrow enough for the dock to reach the corner, the notification is partly behind the dock, as it was before 11.0-32."
-    },
-    {
-     "version": "11.0-33",
-     "notes": "- Notifications that slide in (Steam's toasts) are moved, not closed and made again at every step: they flickered, and were empty until the program drew into them again. Needs Nova 2026.11.27 or later; on an older Nova they are made again as before. Seen in the test machine with a test notification; not yet with Steam's.\n- `novamode toast` shows a notification sliding up into the corner."
     }
    ]
   }
