@@ -842,17 +842,41 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.29.0307",
+   "version": "2026.12.29.1419",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.29.0307.npk",
-   "size": 47980521,
-   "sha256": "0d4805ce10f3b994f65ca4e67211ceec70faefd3fb4ed1c4bac35d9e5fd8a98a",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.29.1419.npk",
+   "size": 47980724,
+   "sha256": "462e27678323d9826277bfe3f6c332e316e9c4c228e8f49973d1af78daaf27ba",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.29.1419",
+     "notes": "- After a mode the display refused, the desktop draws in the buffer the driver gives for the old one"
+    },
+    {
+     "version": "2026.12.29.0448",
+     "notes": "- NVK on Nova times each submission on the card and sums the time by what it holds"
+    },
+    {
+     "version": "2026.12.29.0436",
+     "notes": "- A submission that waits for the same channel's earlier work is handed to the card at once"
+    },
+    {
+     "version": "2026.12.29.0429",
+     "notes": "- Wine 11.0-57: NVK's reading of descriptors as draws are recorded is off unless asked for"
+    },
+    {
+     "version": "2026.12.29.0416",
+     "notes": "- NVK reads descriptors as draws are recorded only for Unreal Engine: DXVK writes them later"
+    },
+    {
+     "version": "2026.12.29.0353",
+     "notes": "- NVK reads a descriptor buffer's uniform buffer descriptors itself as a draw is recorded"
+    },
     {
      "version": "2026.12.29.0307",
      "notes": "- A profile counts how ntsync's waits ended: signaled or out of time, and how late"
@@ -948,30 +972,6 @@
     {
      "version": "2026.12.26.1758",
      "notes": "- A window in the dock is minimized for its program, which can bring it back: SYS_WIN_RESTORE"
-    },
-    {
-     "version": "2026.12.26.1729",
-     "notes": "- Stacked notifications stay together; a popup whose window isn't on the screen stands by itself"
-    },
-    {
-     "version": "2026.12.22.0358",
-     "notes": "- A socket's poll reads its state without the network's lock; UDP receives go without the kernel lock"
-    },
-    {
-     "version": "2026.12.22.0255",
-     "notes": "- Calls that aren't writes go before waiting writes; the desktop's processor leaves frames to the others"
-    },
-    {
-     "version": "2026.12.20.2212",
-     "notes": "- An internet socket's receive goes without the kernel lock; writes make way for any waiting call"
-    },
-    {
-     "version": "2026.12.20.2115",
-     "notes": "- A write with no run of blocks lets readers in too"
-    },
-    {
-     "version": "2026.12.20.1908",
-     "notes": "- A profile's end logs what a write spent alone; mappings wait only over shared file pages"
     }
    ],
    "icon": "icons/nova.png",
