@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-54",
+   "version": "11.0-55",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-54.npk",
-   "size": 151874371,
-   "sha256": "2fc569e028a165266134fc5cd250ac0b666e8225eafe4b97890d44081fa27d8f",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-55.npk",
+   "size": 151869310,
+   "sha256": "7ef9824903689463fe3e0bd87bf61b70a3bf6668da4f000e56caacfd6339b1ac",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-55",
+     "notes": "- The Vulkan driver reads a uniform buffer's descriptor itself as a draw is recorded, where the program keeps its descriptors in a descriptor buffer it has mapped (Unreal Engine 5's \"bindless\"), and no longer has the card fetch it for every draw: on the owner's RTX 3080 such a fetch took 0.66 millionths of a second, and a draw with one now takes 0.05 (`vkbench`). Satisfactory's frames are tens of thousands of them. `NOVA_NVK_CBUF_CPU=0` in the environment leaves it to the card as before. Not seen yet in the game."
+    },
     {
      "version": "11.0-54",
      "notes": "- 11.0-53's change to waits for the graphics card is taken back: with it the mouse's clicks no longer reached the game, nor Steam while the game was open (the owner's PC). The game presented 38 frames a second with it, 26 without: the gain is real, the way to it has to be another."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-26",
      "notes": "- A program started from a tile can be ended when its window is closed, where on Windows it would hide in the system tray and go on running unseen (the Steam tile uses this)."
-    },
-    {
-     "version": "11.0-25",
-     "notes": "- A Windows program's window knows it is the active one when Nova gives it the keyboard because another program's window closed. Steam's library went on showing Stop after a game was closed, until it was clicked: its page was asleep, never told the window was in front again."
     }
    ]
   }
