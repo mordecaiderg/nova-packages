@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.28.2256",
+   "version": "2026.12.29.0243",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.28.2256.npk",
-   "size": 47976098,
-   "sha256": "0331d3553837bf440214761912dced8c306753a82ac1186147adc36979fda869",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.29.0243.npk",
+   "size": 47976158,
+   "sha256": "f4abb1fed46ec5bd5c8df6bb8de6267d46064ea790f322df100b482b0d511363",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.29.0243",
+     "notes": "- The profiler's report of sleeps: threads seen for a moment don't take its places"
+    },
     {
      "version": "2026.12.28.2256",
      "notes": "- The profiler's account of sleeps lists the busiest threads, each one's calls"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.20.0625",
      "notes": "- A write takes its blocks first, alone, and then only writes, readers beside it to its end"
-    },
-    {
-     "version": "2026.12.20.0527",
-     "notes": "- The I225's interrupt is set up by MSI-X as Linux does, and the driver says whether it comes"
     }
    ],
    "icon": "icons/nova.png",
