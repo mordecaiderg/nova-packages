@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-58",
+   "version": "11.0-59",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-58.npk",
-   "size": 151860625,
-   "sha256": "6a1a884fc83f6a2e910b1f0fa6530e752e148a63cd31b7caf749a91db4dea760",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-59.npk",
+   "size": 151860407,
+   "sha256": "446ac1bda14354cefecf2fd67f368ebf70fa7c320ce1ec1db6276b7320578c38",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-59",
+     "notes": "- The measuring build also counts, by kind of submission, how many pixels the passes cover and how many are cleared (depth and colour), with the ten-second lines. Nothing else changes."
+    },
     {
      "version": "11.0-58",
      "notes": "- A measuring build. For an Unreal Engine program (or with `NOVA_NVK_TIMING=1`) the Vulkan driver times every submission on the card and says every ten seconds, with its other line, how the card's time divides by what the submissions hold: copies, compute, a few draws, hundreds, thousands. A thread watches for each submission's end without sleeping, so one processor is busy with that while such a program runs. Nothing else changes."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-30",
      "notes": "- Steam's library shows Play again by itself after a game is closed. Steam hides its pages while a fullscreen game covers the screen and looks again only when its window is made the active one; it was made active a moment too early, while the game's window still existed for Windows, so it stayed hidden (showing Stop) until clicked. It is now told once more after the game's window has gone.\n- `novamode front` says which window Windows has in front, `novamode blink` shows a small window for a second."
-    },
-    {
-     "version": "11.0-29",
-     "notes": "- Each piece of graphics memory a program takes is no longer handed to a device file that is closed again at once (a step for sharing memory, which Nova doesn't do): about a millisecond and a half of every other program waiting, each time. Steam made a thousand such requests a minute."
     }
    ]
   }
