@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-64",
+   "version": "11.0-65",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-64.npk",
-   "size": 151866097,
-   "sha256": "04b55f83c5fea0019af3b5b816a5daf4c2ba2b6177b8ce3df8ec9069cd4e5b90",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-65.npk",
+   "size": 151866262,
+   "sha256": "94abc4a48ee50a030882c89681a631b304f21c86943efaa8926ebc1eaff6b52a",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-65",
+     "notes": "- Direct3D 12 programs keep their descriptor heaps in the host's memory (`VKD3D_CONFIG=force_host_cached`, set by `wine` unless the variable is already there). VKD3D-Proton otherwise puts them in the card's memory as the processor sees it, which on Nova is a 256 MiB window shared by every program: Satisfactory with `-dx12` reached its main menu (11.0-64: the shared texture's handle was all it needed), filled the window in half a minute, and the driver's own mappings failed (\"can't alloc VA space for mapping\" in the kernel log, compute dispatches refused, then the engine's crash). Not yet seen with the game."
+    },
     {
      "version": "11.0-64",
      "notes": "- Shared Vulkan memory (`VK_KHR_external_memory_win32`) is offered again, and a shared resource is now made although Nova's graphics driver can't hand its memory out as a file (patch 0017): its handle exists, and only opening it on another device is refused, with a line in the log either time. 11.0-63's new line named what 11.0-62 had broken: with the extension left out, VKD3D-Proton still called `vkGetMemoryWin32HandleKHR` for Satisfactory's shared texture, a null (`d3d12core.dll+d4f2c`). Whether the game needs that texture opened elsewhere isn't known. tests/wine.sh passes; not yet seen with the game."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-36",
      "notes": "- A notification that is drawn before its window is there shows whole. Steam draws a toast once, 283 by 70, often a moment before Nova has its window; the picture was then cut to a 64 by 64 stand-in size, and when the window came only that corner, the icon, was shown, the rest seconds later when the toast was drawn again to fade. The picture now keeps the size the program asked for. Not testable without a graphics card: seen in the log on the owner's PC, the fix not yet seen there."
-    },
-    {
-     "version": "11.0-35",
-     "notes": "- A thread is no longer suspended or ended while it is inside Nova's memory allocator or writing to a stream. Stopped there it kept a lock every other thread of the program needs, the one that would resume it too, and the whole program stood still. Steam's graphics process was found so on the owner's PC (its window black, or stuck at its loading icon): its main thread suspended by Steam's own browser, which samples its threads, nine others waiting for the lock. This may be the black window Steam showed now and then at its start; that is not shown.\n- `novamode suspend` suspends a busy thread 3000 times with work that needs memory before each resume."
     }
    ]
   }
