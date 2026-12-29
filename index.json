@@ -842,17 +842,29 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.28.2124",
+   "version": "2026.12.28.2256",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.28.2124.npk",
-   "size": 47974889,
-   "sha256": "ad3c7c2dc1382cab32ea6cb8e2c58a3a5b556aae4301f3452f8ed0f1f7a1b2e0",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.28.2256.npk",
+   "size": 47976098,
+   "sha256": "0331d3553837bf440214761912dced8c306753a82ac1186147adc36979fda869",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.28.2256",
+     "notes": "- The profiler's account of sleeps lists the busiest threads, each one's calls"
+    },
+    {
+     "version": "2026.12.28.2248",
+     "notes": "- Wine 11.0-54: the 3 ms of looking before a wait sleeps is taken out again"
+    },
+    {
+     "version": "2026.12.28.2230",
+     "notes": "- A wait for the card looks again for 3 ms before it sleeps: Nova's sleeps are a tick or two"
+    },
     {
      "version": "2026.12.28.2124",
      "notes": "- SIGCHLD before the parent is woken; a removed or cut file's shared pages are forgotten"
@@ -960,18 +972,6 @@
     {
      "version": "2026.12.20.0527",
      "notes": "- The I225's interrupt is set up by MSI-X as Linux does, and the driver says whether it comes"
-    },
-    {
-     "version": "2026.12.20.0320",
-     "notes": "- A profile no longer makes the lock waits and slow sleeps it then shows"
-    },
-    {
-     "version": "2026.12.20.0206",
-     "notes": "- A name in another case is found by the kernel, not by Wine listing its folder"
-    },
-    {
-     "version": "2026.12.19.2108",
-     "notes": "- A woken sleeper that sleeps again gives its turn back; the profile says why calls sleep"
     }
    ],
    "icon": "icons/nova.png",
