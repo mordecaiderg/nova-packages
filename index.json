@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-63",
+   "version": "11.0-64",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-63.npk",
-   "size": 151865460,
-   "sha256": "b70fbbb9bfc18059e31302b5241c4eb281575692f886a3f1317d6e4b72d68fa7",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-64.npk",
+   "size": 151866097,
+   "sha256": "04b55f83c5fea0019af3b5b816a5daf4c2ba2b6177b8ce3df8ec9069cd4e5b90",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-64",
+     "notes": "- Shared Vulkan memory (`VK_KHR_external_memory_win32`) is offered again, and a shared resource is now made although Nova's graphics driver can't hand its memory out as a file (patch 0017): its handle exists, and only opening it on another device is refused, with a line in the log either time. 11.0-63's new line named what 11.0-62 had broken: with the extension left out, VKD3D-Proton still called `vkGetMemoryWin32HandleKHR` for Satisfactory's shared texture, a null (`d3d12core.dll+d4f2c`). Whether the game needs that texture opened elsewhere isn't known. tests/wine.sh passes; not yet seen with the game."
+    },
     {
      "version": "11.0-63",
      "notes": "- A Windows program that calls address 0 gets a line in its log saying from where: `wine: thread ... called address 0; on its stack: MODULE+offset ...` with the argument registers (patch 0016). Wine gives a program null for a Vulkan command Nova hasn't got, and such a crash had no frames to read. For Satisfactory with `-dx12`, which with 11.0-62 gets past its refused allocation (so that was the shared memory) and then calls address 0 on its render thread."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-35",
      "notes": "- A thread is no longer suspended or ended while it is inside Nova's memory allocator or writing to a stream. Stopped there it kept a lock every other thread of the program needs, the one that would resume it too, and the whole program stood still. Steam's graphics process was found so on the owner's PC (its window black, or stuck at its loading icon): its main thread suspended by Steam's own browser, which samples its threads, nine others waiting for the lock. This may be the black window Steam showed now and then at its start; that is not shown.\n- `novamode suspend` suspends a busy thread 3000 times with work that needs memory before each resume."
-    },
-    {
-     "version": "11.0-34",
-     "notes": "- Notifications sit in the screen's corner again. Since 11.0-32 programs are told a work area smaller than the screen, and Steam put its toasts in that area's corner: 110 pixels above the bottom of the screen and 40 from its right edge, hanging in the air. One at the work area's right or bottom edge is now carried on to the screen's. On a screen narrow enough for the dock to reach the corner, the notification is partly behind the dock, as it was before 11.0-32."
     }
    ]
   }
