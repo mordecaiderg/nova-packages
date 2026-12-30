@@ -845,16 +845,20 @@
   },
   {
    "name": "nvidia",
-   "version": "570.144-35",
+   "version": "570.144-36",
    "description": "NVIDIA's open GPU driver, for GeForce RTX 30 and 40 cards",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nvidia-570.144-35.npk",
-   "size": 61026567,
-   "sha256": "a3454a9963359f2ce3a163539d3e3fdd4600c74448e9e24b66b0bfe7a73ab8b6",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nvidia-570.144-36.npk",
+   "size": 61028120,
+   "sha256": "1819ff0e8184118dbc40c5d5f000444df77d26afc7d66e6b437383ee59e6faae",
    "title": "NVIDIA Graphics",
    "category": "System",
    "about": "NVIDIA's open-source GPU driver, for GeForce RTX 30 and 40 series cards (RTX 3050 to 4090). Nova loads it when it starts, if it finds one of these cards, and writes what it found to /var/log/nvidia.log.\nWith it, the browser draws pages on the card, Settings > Display can let the card drive the screen (a trial until you keep it), Task Manager shows the card's activity in its GPU tab, and Vulkan programs (the NVIDIA Vulkan package has two to try) use it for 3D.\nIf Nova ever stops while starting it, the next start skips it by itself (and says so), until a new version comes. modules=off in /etc/nova.conf turns every driver from a package off.",
    "changes": [
+    {
+     "version": "570.144-36",
+     "notes": "- The desktop's pictures reach the screen up to eight times faster: the card is kept at its highest performance state while the desktop draws. An idle card slows its connection to the computer to save power, and the desktop's drawing, done by the processor, did not count as work: a 4K frame took 44 ms to put on the screen, more than two refreshes at 60 Hz, and the overview and minimizing ran at 10 to 20 frames a second. With nothing drawn for three seconds the card idles as before. Measured on the owner's PC: the connection at its lowest speed while the desktop animated, at its highest when asked.\n- `nvidia-info` shows the card's PCI Express link (speed and lanes, now and at most), and `nvidia-info --boost SECONDS` asks for the highest performance state for that long."
+    },
     {
      "version": "570.144-35",
      "notes": "- 570.144-34's faster screen did not reach the screen: it changed only memory the driver asked for in one particular way, and the screen's memory is asked for in another (the desktop's log on the owner's PC showed the same 44 ms a frame, and the driver's log that only a small mapping of the driver's own had been changed). Every large mapping of the card's memory for the desktop is now made the framebuffer's way, whatever was asked, the small one is left as the driver wants it, and the log says what each was asked for."
@@ -970,10 +974,6 @@
     {
      "version": "570.144-7",
      "notes": "- Fixes the black screen: the display's output scale was left at zero, which turns every pixel black."
-    },
-    {
-     "version": "570.144-6",
-     "notes": "- If the display setup fails partway, the screen is given back to the old display instead of staying black.\n- The last start's log is kept as /var/log/nvidia.log.1, and the log says more about each display step."
     }
    ]
   }
