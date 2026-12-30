@@ -842,17 +842,41 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.29.1419",
+   "version": "2026.12.30.0232",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.29.1419.npk",
-   "size": 47980724,
-   "sha256": "462e27678323d9826277bfe3f6c332e316e9c4c228e8f49973d1af78daaf27ba",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.30.0232.npk",
+   "size": 47982311,
+   "sha256": "24c3d39b7d46c8d0e23c2f6536c15c6037789f3c3a56c2e2445ac2004febb507",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.30.0232",
+     "notes": "- NV_WIN_BEHIND: a window opens behind the one in front; Wine's driver uses it for a window made again (wine 11.0-69)"
+    },
+    {
+     "version": "2026.12.29.1900",
+     "notes": "- NVK's submission timing only with NOVA_NVK_TIMING=1 (wine 11.0-67)"
+    },
+    {
+     "version": "2026.12.29.1833",
+     "notes": "- NVK on Nova keeps 128 MiB of a process's mappable memory in the card, the rest in the host's (wine 11.0-66)"
+    },
+    {
+     "version": "2026.12.29.1528",
+     "notes": "- Nova's libvulkan forgets a destroyed device (wine 11.0-61)"
+    },
+    {
+     "version": "2026.12.29.1514",
+     "notes": "- Nova's Vulkan offers VK_KHR_get_surface_capabilities2; the driver says what it refuses (wine 11.0-60)"
+    },
+    {
+     "version": "2026.12.29.1434",
+     "notes": "- The measuring build counts the pixels passes cover and clear; vkbench can run a fraction"
+    },
     {
      "version": "2026.12.29.1419",
      "notes": "- After a mode the display refused, the desktop draws in the buffer the driver gives for the old one"
@@ -948,30 +972,6 @@
     {
      "version": "2026.12.26.2315",
      "notes": "- NVK says when a shader names a set its layout hasn't got, and goes on: to find why Satisfactory stops"
-    },
-    {
-     "version": "2026.12.26.2210",
-     "notes": "- A small write takes its turn as any other call, not as a download's"
-    },
-    {
-     "version": "2026.12.26.2136",
-     "notes": "- A long read goes in pieces and stands back for a call that wants the filesystems alone"
-    },
-    {
-     "version": "2026.12.26.1939",
-     "notes": "- Changed pages of a shared file mapping go back in runs; a shutdown waits for programs to be gone"
-    },
-    {
-     "version": "2026.12.26.1904",
-     "notes": "- A screen for shutting down, drawn until the power goes"
-    },
-    {
-     "version": "2026.12.26.1835",
-     "notes": "- A shutdown ends the programs before it closes the filesystems"
-    },
-    {
-     "version": "2026.12.26.1758",
-     "notes": "- A window in the dock is minimized for its program, which can bring it back: SYS_WIN_RESTORE"
     }
    ],
    "icon": "icons/nova.png",
