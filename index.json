@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-69",
+   "version": "11.0-70",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-69.npk",
-   "size": 151892178,
-   "sha256": "ed2f08df4ddcd1ededa56a3c86e454d5dc1d4d075dd519f657a67ac3ec9d2fd0",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-70.npk",
+   "size": 151896466,
+   "sha256": "7df2563c74542fa30572d5ba75a5946c50f6034a1d137244fc165ebd836fd2ed",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-70",
+     "notes": "- A window that is made again keeps its picture. When a Windows window's size or place changes, Nova's window for it is made anew, empty; Nova's Vulkan put a program's last picture back only when a window appeared or went, not when one took another's place (it looked for the picture under the old window's number). Steam draws only when its page changes, so with a game in exclusive fullscreen, whose leaving it changes the display mode under Steam, Steam's window was blank after Alt+Tab until it was resized (the owner's PC, 11.0-69: the kernel log showed Steam's window made again at each switch). Not seen with Steam yet: the test machine has no graphics card.\n- The kernel log says when a main window is made again, with the old and new size: `window 'NAME' made again: WxH at X,Y -> WxH at X,Y`.\n- A window made active while another program's fullscreen window was in front is told so once more also when that window is still there but no longer covers the screen (it was only when it had gone)."
+    },
     {
      "version": "11.0-69",
      "notes": "- A game in exclusive fullscreen no longer comes back over the window the user switched to. Such a game becomes a framed window when it stops being the active one, Nova's window for it is made again at the new size, and a new Nova window came to the front and took the keyboard: the game was active again, covered the screen again, and so on (Satisfactory flickering under Steam). A window made again after Nova took the keyboard from it now opens behind the window in front (Nova 2026.12.30 on: `NV_WIN_BEHIND`; an older Nova ignores it), and the new Nova window is made before the old one is closed, so the keyboard never passes to a third window in between (going back to the game, it had been told at once that it was inactive again). Seen in the test machine (tests/wine.sh: `novamode cover N exclusive`); not yet with the game."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-41",
      "notes": "- Steam starts every time: now and then its browser helper stopped at its start (\"Steamwebhelper is not responding\"), more often since Nova's processors hand work to each other faster. Wine starts each program by forking twice, and a fork made while another thread was inside malloc left the copy with libc's lock taken by a thread it doesn't have; the copy's own fork then waited for good, and the helper for the copy. libc's fork now holds that lock itself (Wine carries its own libc: this is the same fix as in Nova).\n- `novamode suspend` (tests/wine.sh) no longer stops now and then: between suspending and resuming its worker it asked GetFileAttributesW, which takes the process heap's and the PEB's locks, and a worker suspended holding one never came back (Windows has the same trap). It now asks ntdll for the file's attributes by its NT name, which still needs malloc on the Unix side, as the test is for. A round stuck for 20 s says in which call, and who holds the PEB's lock. Nothing else changes."
-    },
-    {
-     "version": "11.0-40",
-     "notes": "- A tray icon's menu closes on a click elsewhere every time, not only the first: a click on a tray icon now makes its program the active one, as Windows lets it, so the click away has a program to deactivate. Steam's menu closed once and then stayed open."
     }
    ]
   }
