@@ -845,16 +845,20 @@
   },
   {
    "name": "nvidia",
-   "version": "570.144-32",
+   "version": "570.144-33",
    "description": "NVIDIA's open GPU driver, for GeForce RTX 30 and 40 cards",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nvidia-570.144-32.npk",
-   "size": 61024913,
-   "sha256": "f9983cb63a35000805497cfec9318b94397c73f09ae0e65ad00e3e495568f089",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nvidia-570.144-33.npk",
+   "size": 61026023,
+   "sha256": "32a30a9810ec5ffd4a6e5a1cffffb7dcf67e53beed4fe936a95b99e5da12994d",
    "title": "NVIDIA Graphics",
    "category": "System",
    "about": "NVIDIA's open-source GPU driver, for GeForce RTX 30 and 40 series cards (RTX 3050 to 4090). Nova loads it when it starts, if it finds one of these cards, and writes what it found to /var/log/nvidia.log.\nWith it, the browser draws pages on the card, Settings > Display can let the card drive the screen (a trial until you keep it), Task Manager shows the card's activity in its GPU tab, and Vulkan programs (the NVIDIA Vulkan package has two to try) use it for 3D.\nIf Nova ever stops while starting it, the next start skips it by itself (and says so), until a new version comes. modules=off in /etc/nova.conf turns every driver from a package off.",
    "changes": [
+    {
+     "version": "570.144-33",
+     "notes": "- Refresh rates a screen takes only with halved colour detail (YUV 4:2:0: 4K at 50 and 60 Hz on many televisions and over older HDMI links) can be chosen. They were listed and then refused: the part of NVIDIA's code Nova sets modes through drops that property of a mode as it lists it, and the mode came back without it and was taken for one the screen doesn't have (570.144-32's new log lines said so: \"Only EDID-provided modes are allowed\"). Nova's layer now keeps it and puts it back. Not yet seen on a screen: the test machine has no card."
+    },
     {
      "version": "570.144-32",
      "notes": "- When the display refuses a resolution or refresh rate, the driver's log (/var/log/nvidia.log) now says why: the status NVIDIA's mode setting gave, and its own account of the mode in words. Until now it said only that the mode was refused (a 4K screen's 50 and 60 Hz, listed as valid and refused when chosen). Nothing else changes."
@@ -970,10 +974,6 @@
     {
      "version": "570.144-4",
      "notes": "- Programs can talk to the driver: /dev/nvidiactl and /dev/nvidia0, as on Linux. The nvidia-info command (in the Terminal) asks it for the card's name, memory and the driver's version. Needs the Nova update published with it."
-    },
-    {
-     "version": "570.144-3",
-     "notes": "- When the driver waits for something another part of it does (its interrupt work, queued work, timers), that work now runs while it waits, instead of the wait being skipped. Waits that never end are logged with where they were."
     }
    ]
   }
