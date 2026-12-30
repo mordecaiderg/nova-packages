@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.30.1916",
+   "version": "2026.12.30.1933",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.30.1916.npk",
-   "size": 47982251,
-   "sha256": "00d663a6c14d445b71a5980251912a40b41fbec86e8d0cffe6eb3fd959b3224f",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.30.1933.npk",
+   "size": 47982587,
+   "sha256": "3e6d3424470e7cb45dd45480c846627cf8f6474065199ad9cef54763dceb2ff4",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.30.1933",
+     "notes": "- Frames go to the display with stores that pass the cache (copy_nt); slow turns say how fast"
+    },
     {
      "version": "2026.12.30.1916",
      "notes": "- A frame's area goes to the flipping display once, not twice"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.27.0536",
      "notes": "- The card's memory is coherent for NVK: no cache flush before each submission"
-    },
-    {
-     "version": "2026.12.27.0449",
-     "notes": "- NVK lists host memory before the card's window, as NVIDIA's driver does"
     }
    ],
    "icon": "icons/nova.png",
