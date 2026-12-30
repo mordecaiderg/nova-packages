@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-71",
+   "version": "11.0-72",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-71.npk",
-   "size": 151899112,
-   "sha256": "b3b55e11e9980110a0855edd441a46b1879b91fc643f8c676b4f98c0b9ffb8a4",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-72.npk",
+   "size": 151899928,
+   "sha256": "bf9752a3262b2c299a9460104e641910bffc177bfa2aeb68dcefcbb320de3275",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-72",
+     "notes": "- A window Nova has behind another program's stays under that window in Windows' own order too. A game leaving exclusive fullscreen puts itself on top of every window a moment after the driver had put the window the user went to on top; every main window is at the same place for Windows, so Satisfactory's 1280x720 lay over all of Steam's 1189x614, and Steam's browser, which draws nothing in a window it finds covered, showed nothing new until it was maximized, larger than the game's (the owner's PC, 11.0-71: `novamode styles` listed the game above Steam, the foreground window). Whenever such a window changes while it is above the foreground one, it is put back under it, and the change announced. Seen in the test machine (`novamode cover N exclusive` now puts itself on top a second and a half after leaving fullscreen: \"the window under the cursor is ANOTHER\" before, \"this one\" after; tests/wine.sh). Not yet seen with Steam."
+    },
     {
      "version": "11.0-71",
      "notes": "- The window Nova brings to the front is announced to programs that listen for window events (`SetWinEventHook`): that it is the foreground window and that its place changed, also at the moment a fullscreen game in front of it becomes a window. Wine announces a change of place only when a size or position changes, and Nova's driver only moves the window up in Windows' order, so nothing was said. A browser decides from those events whether its window is covered and draws nothing while it thinks so: after Alt+Tab from a game in exclusive fullscreen, Steam took clicks and showed none of what they did until it was maximized (the owner's PC, 11.0-70: nothing highlighted or scrolled, and the game clicked meanwhile was shown once it was). Seen in the test machine: a window with such a hook is told (tests/wine.sh). Not yet seen with Steam."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-43",
      "notes": "- Looking a file up by a name in another case than its own, or one that isn't there, no longer lists the whole folder: Nova (2026.12.20 or later) finds the name itself. Steam asks for thousands of such names as its pages load, and the listings were a tenth of Wine's processor time there. On an older Nova it works as before."
-    },
-    {
-     "version": "11.0-42",
-     "notes": "- Steam's tabs no longer show the page of the tab before (a second click on the tab put it right), which happened while a download kept the processors busy. A program's pages are child windows drawn by another of its processes; the picture in the window was put together only when one of them was drawn, from the pages showing at that moment, and a page hidden or shown a moment later changed nothing on the screen. Nova's Vulkan now looks every 60 ms whether a page was hidden or shown and puts the window's picture together again when one was. Not yet seen on a PC (QEMU has no graphics card to try it with)."
     }
    ]
   }
