@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-68",
+   "version": "11.0-69",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-68.npk",
-   "size": 151886031,
-   "sha256": "31b39170b7900c3aeef3873d01db23012696f907c3caa3483f3f6d1b5e6cac97",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-69.npk",
+   "size": 151892178,
+   "sha256": "ed2f08df4ddcd1ededa56a3c86e454d5dc1d4d075dd519f657a67ac3ec9d2fd0",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-69",
+     "notes": "- A game in exclusive fullscreen no longer comes back over the window the user switched to. Such a game becomes a framed window when it stops being the active one, Nova's window for it is made again at the new size, and a new Nova window came to the front and took the keyboard: the game was active again, covered the screen again, and so on (Satisfactory flickering under Steam). A window made again after Nova took the keyboard from it now opens behind the window in front (Nova 2026.12.30 on: `NV_WIN_BEHIND`; an older Nova ignores it), and the new Nova window is made before the old one is closed, so the keyboard never passes to a third window in between (going back to the game, it had been told at once that it was inactive again). Seen in the test machine (tests/wine.sh: `novamode cover N exclusive`); not yet with the game."
+    },
     {
      "version": "11.0-68",
      "notes": "- The window Nova brings to the front is put on top in Windows' own order of windows too. Every main window is at the same place for Windows, so that order alone says which window is under the cursor, and nothing moved a window up in it when Nova gave it the keyboard: with a game running, Steam's windows in front of it took no clicks, left or right (they ask which window is under the cursor first), and the game hovered whatever the pointer passed in Steam. Seen on the owner's PC with Satisfactory (`novamode styles` listed the game above Steam while Steam was the foreground window) and made to happen in the test machine (`novamode cover` and `novamode clicks`, now part of tests/wine.sh). Not yet seen with Steam itself."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-40",
      "notes": "- A tray icon's menu closes on a click elsewhere every time, not only the first: a click on a tray icon now makes its program the active one, as Windows lets it, so the click away has a program to deactivate. Steam's menu closed once and then stayed open."
-    },
-    {
-     "version": "11.0-39",
-     "notes": "- A menu opened from a tray icon closes when you click the desktop, the top bar or another program, as on Windows: Steam's (which Steam draws itself) stayed open. The click makes no Windows program the active one and takes the menu's hold on the mouse away. Needs Nova 2026.11.27 (evening) or later."
     }
    ]
   }
