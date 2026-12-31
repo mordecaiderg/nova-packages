@@ -707,143 +707,6 @@
    ]
   },
   {
-   "name": "nova",
-   "version": "2026.12.30.1933",
-   "description": "Nova itself: the kernel and the system every app runs on",
-   "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.30.1933.npk",
-   "size": 47982587,
-   "sha256": "3e6d3424470e7cb45dd45480c846627cf8f6474065199ad9cef54763dceb2ff4",
-   "title": "Nova",
-   "category": "System",
-   "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
-   "system": true,
-   "changes": [
-    {
-     "version": "2026.12.30.1933",
-     "notes": "- Frames go to the display with stores that pass the cache (copy_nt); slow turns say how fast"
-    },
-    {
-     "version": "2026.12.30.1916",
-     "notes": "- A frame's area goes to the flipping display once, not twice"
-    },
-    {
-     "version": "2026.12.30.0405",
-     "notes": "- A window made again keeps its Vulkan picture; the log says when one is made again (wine 11.0-70)"
-    },
-    {
-     "version": "2026.12.30.0232",
-     "notes": "- NV_WIN_BEHIND: a window opens behind the one in front; Wine's driver uses it for a window made again (wine 11.0-69)"
-    },
-    {
-     "version": "2026.12.29.1900",
-     "notes": "- NVK's submission timing only with NOVA_NVK_TIMING=1 (wine 11.0-67)"
-    },
-    {
-     "version": "2026.12.29.1833",
-     "notes": "- NVK on Nova keeps 128 MiB of a process's mappable memory in the card, the rest in the host's (wine 11.0-66)"
-    },
-    {
-     "version": "2026.12.29.1528",
-     "notes": "- Nova's libvulkan forgets a destroyed device (wine 11.0-61)"
-    },
-    {
-     "version": "2026.12.29.1514",
-     "notes": "- Nova's Vulkan offers VK_KHR_get_surface_capabilities2; the driver says what it refuses (wine 11.0-60)"
-    },
-    {
-     "version": "2026.12.29.1434",
-     "notes": "- The measuring build counts the pixels passes cover and clear; vkbench can run a fraction"
-    },
-    {
-     "version": "2026.12.29.1419",
-     "notes": "- After a mode the display refused, the desktop draws in the buffer the driver gives for the old one"
-    },
-    {
-     "version": "2026.12.29.0448",
-     "notes": "- NVK on Nova times each submission on the card and sums the time by what it holds"
-    },
-    {
-     "version": "2026.12.29.0436",
-     "notes": "- A submission that waits for the same channel's earlier work is handed to the card at once"
-    },
-    {
-     "version": "2026.12.29.0429",
-     "notes": "- Wine 11.0-57: NVK's reading of descriptors as draws are recorded is off unless asked for"
-    },
-    {
-     "version": "2026.12.29.0416",
-     "notes": "- NVK reads descriptors as draws are recorded only for Unreal Engine: DXVK writes them later"
-    },
-    {
-     "version": "2026.12.29.0353",
-     "notes": "- NVK reads a descriptor buffer's uniform buffer descriptors itself as a draw is recorded"
-    },
-    {
-     "version": "2026.12.29.0307",
-     "notes": "- A profile counts how ntsync's waits ended: signaled or out of time, and how late"
-    },
-    {
-     "version": "2026.12.29.0256",
-     "notes": "- selftest ntping: threads waking each other through ntsync's events, and short timed waits"
-    },
-    {
-     "version": "2026.12.29.0243",
-     "notes": "- The profiler's report of sleeps: threads seen for a moment don't take its places"
-    },
-    {
-     "version": "2026.12.28.2256",
-     "notes": "- The profiler's account of sleeps lists the busiest threads, each one's calls"
-    },
-    {
-     "version": "2026.12.28.2248",
-     "notes": "- Wine 11.0-54: the 3 ms of looking before a wait sleeps is taken out again"
-    },
-    {
-     "version": "2026.12.28.2230",
-     "notes": "- A wait for the card looks again for 3 ms before it sleeps: Nova's sleeps are a tick or two"
-    },
-    {
-     "version": "2026.12.28.2124",
-     "notes": "- SIGCHLD before the parent is woken; a removed or cut file's shared pages are forgotten"
-    },
-    {
-     "version": "2026.12.28.2020",
-     "notes": "- The profiler's stack walk reads only a program's own memory"
-    },
-    {
-     "version": "2026.12.28.0747",
-     "notes": "- A profile's end says how long each thread was off a processor, and asleep in what"
-    },
-    {
-     "version": "2026.12.28.0253",
-     "notes": "- NVK is given the card's ZCULL parameters, so its coarse depth test is used"
-    },
-    {
-     "version": "2026.12.27.0713",
-     "notes": "- ntsync says in the log who opened it and how much it was used; tests/wine.sh asks for it"
-    },
-    {
-     "version": "2026.12.27.0653",
-     "notes": "- A process may ask for up to 65536 open files; Wine's build turns ntsync on"
-    },
-    {
-     "version": "2026.12.27.0651",
-     "notes": "- /dev/ntsync: Windows' semaphores, mutexes and events in the kernel, for Wine"
-    },
-    {
-     "version": "2026.12.27.0559",
-     "notes": "- A sync keeps as many pending submissions as it is given, not 16"
-    },
-    {
-     "version": "2026.12.27.0536",
-     "notes": "- The card's memory is coherent for NVK: no cache flush before each submission"
-    }
-   ],
-   "icon": "icons/nova.png",
-   "icon_sha256": "952b65839cb87b74e5b7fdf2fc6a73427c3acbd2c7959dcb8cd7d64f5a6813d6"
-  },
-  {
    "name": "nvidia",
    "version": "570.144-37",
    "description": "NVIDIA's open GPU driver, for GeForce RTX 30 and 40 cards",
@@ -976,6 +839,143 @@
      "notes": "- Settings > Display's resolutions go down as well as up (they were listed biggest first).\n- Switches on the card's own sound device for HDMI and DisplayPort, so Settings > Sound can play through your monitor or TV (needs the Nova update published with it)."
     }
    ]
+  },
+  {
+   "name": "nova",
+   "version": "2026.12.30.2318",
+   "description": "Nova itself: the kernel and the system every app runs on",
+   "depends": [],
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.30.2318.npk",
+   "size": 47983442,
+   "sha256": "364917117c50dc9a69706c19b67f73eed532d027f86519b7146772071f6d2e7c",
+   "title": "Nova",
+   "category": "System",
+   "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
+   "system": true,
+   "changes": [
+    {
+     "version": "2026.12.30.2318",
+     "notes": "- The overview: its backdrop in one pass, and the whole screen once more at its animation's end"
+    },
+    {
+     "version": "2026.12.30.1933",
+     "notes": "- Frames go to the display with stores that pass the cache (copy_nt); slow turns say how fast"
+    },
+    {
+     "version": "2026.12.30.1916",
+     "notes": "- A frame's area goes to the flipping display once, not twice"
+    },
+    {
+     "version": "2026.12.30.0405",
+     "notes": "- A window made again keeps its Vulkan picture; the log says when one is made again (wine 11.0-70)"
+    },
+    {
+     "version": "2026.12.30.0232",
+     "notes": "- NV_WIN_BEHIND: a window opens behind the one in front; Wine's driver uses it for a window made again (wine 11.0-69)"
+    },
+    {
+     "version": "2026.12.29.1900",
+     "notes": "- NVK's submission timing only with NOVA_NVK_TIMING=1 (wine 11.0-67)"
+    },
+    {
+     "version": "2026.12.29.1833",
+     "notes": "- NVK on Nova keeps 128 MiB of a process's mappable memory in the card, the rest in the host's (wine 11.0-66)"
+    },
+    {
+     "version": "2026.12.29.1528",
+     "notes": "- Nova's libvulkan forgets a destroyed device (wine 11.0-61)"
+    },
+    {
+     "version": "2026.12.29.1514",
+     "notes": "- Nova's Vulkan offers VK_KHR_get_surface_capabilities2; the driver says what it refuses (wine 11.0-60)"
+    },
+    {
+     "version": "2026.12.29.1434",
+     "notes": "- The measuring build counts the pixels passes cover and clear; vkbench can run a fraction"
+    },
+    {
+     "version": "2026.12.29.1419",
+     "notes": "- After a mode the display refused, the desktop draws in the buffer the driver gives for the old one"
+    },
+    {
+     "version": "2026.12.29.0448",
+     "notes": "- NVK on Nova times each submission on the card and sums the time by what it holds"
+    },
+    {
+     "version": "2026.12.29.0436",
+     "notes": "- A submission that waits for the same channel's earlier work is handed to the card at once"
+    },
+    {
+     "version": "2026.12.29.0429",
+     "notes": "- Wine 11.0-57: NVK's reading of descriptors as draws are recorded is off unless asked for"
+    },
+    {
+     "version": "2026.12.29.0416",
+     "notes": "- NVK reads descriptors as draws are recorded only for Unreal Engine: DXVK writes them later"
+    },
+    {
+     "version": "2026.12.29.0353",
+     "notes": "- NVK reads a descriptor buffer's uniform buffer descriptors itself as a draw is recorded"
+    },
+    {
+     "version": "2026.12.29.0307",
+     "notes": "- A profile counts how ntsync's waits ended: signaled or out of time, and how late"
+    },
+    {
+     "version": "2026.12.29.0256",
+     "notes": "- selftest ntping: threads waking each other through ntsync's events, and short timed waits"
+    },
+    {
+     "version": "2026.12.29.0243",
+     "notes": "- The profiler's report of sleeps: threads seen for a moment don't take its places"
+    },
+    {
+     "version": "2026.12.28.2256",
+     "notes": "- The profiler's account of sleeps lists the busiest threads, each one's calls"
+    },
+    {
+     "version": "2026.12.28.2248",
+     "notes": "- Wine 11.0-54: the 3 ms of looking before a wait sleeps is taken out again"
+    },
+    {
+     "version": "2026.12.28.2230",
+     "notes": "- A wait for the card looks again for 3 ms before it sleeps: Nova's sleeps are a tick or two"
+    },
+    {
+     "version": "2026.12.28.2124",
+     "notes": "- SIGCHLD before the parent is woken; a removed or cut file's shared pages are forgotten"
+    },
+    {
+     "version": "2026.12.28.2020",
+     "notes": "- The profiler's stack walk reads only a program's own memory"
+    },
+    {
+     "version": "2026.12.28.0747",
+     "notes": "- A profile's end says how long each thread was off a processor, and asleep in what"
+    },
+    {
+     "version": "2026.12.28.0253",
+     "notes": "- NVK is given the card's ZCULL parameters, so its coarse depth test is used"
+    },
+    {
+     "version": "2026.12.27.0713",
+     "notes": "- ntsync says in the log who opened it and how much it was used; tests/wine.sh asks for it"
+    },
+    {
+     "version": "2026.12.27.0653",
+     "notes": "- A process may ask for up to 65536 open files; Wine's build turns ntsync on"
+    },
+    {
+     "version": "2026.12.27.0651",
+     "notes": "- /dev/ntsync: Windows' semaphores, mutexes and events in the kernel, for Wine"
+    },
+    {
+     "version": "2026.12.27.0559",
+     "notes": "- A sync keeps as many pending submissions as it is given, not 16"
+    }
+   ],
+   "icon": "icons/nova.png",
+   "icon_sha256": "952b65839cb87b74e5b7fdf2fc6a73427c3acbd2c7959dcb8cd7d64f5a6813d6"
   }
  ]
 }
