@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-72",
+   "version": "11.0-73",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-72.npk",
-   "size": 151899928,
-   "sha256": "bf9752a3262b2c299a9460104e641910bffc177bfa2aeb68dcefcbb320de3275",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-73.npk",
+   "size": 154967441,
+   "sha256": "fa5229159dbf983982e34995598b780c6d27384b11ccc6de9bf5adefb7e95362",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-73",
+     "notes": "- OpenGL for Windows programs, a first stage: `opengl32.dll` on Mesa's OpenGL (Zink, on the NVIDIA card through Vulkan). Wine draws each frame off screen on the card and copies it into the window, so it is not fast yet. `wine novagl` tries it: the card's name, a triangle drawn and read back, frames counted. Only seen without a graphics card so far (it says OpenGL is not there and ends); not yet run on a card."
+    },
     {
      "version": "11.0-72",
      "notes": "- A window Nova has behind another program's stays under that window in Windows' own order too. A game leaving exclusive fullscreen puts itself on top of every window a moment after the driver had put the window the user went to on top; every main window is at the same place for Windows, so Satisfactory's 1280x720 lay over all of Steam's 1189x614, and Steam's browser, which draws nothing in a window it finds covered, showed nothing new until it was maximized, larger than the game's (the owner's PC, 11.0-71: `novamode styles` listed the game above Steam, the foreground window). Whenever such a window changes while it is above the foreground one, it is put back under it, and the change announced. Seen in the test machine (`novamode cover N exclusive` now puts itself on top a second and a half after leaving fullscreen: \"the window under the cursor is ANOTHER\" before, \"this one\" after; tests/wine.sh). Not yet seen with Steam."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-44",
      "notes": "- Steam's notifications stack one on another again: with several up, only the lowest was moved down to the screen's bottom edge, and the others hung 110 pixels above it with a gap between (the work area Windows programs are told ends that far above the screen's edge). The ones stacked on it go down with it, and stay so as they slide into a place one left.\n- Steam's menu from its tray icon, with Steam minimized into the dock: it is drawn at once (it was black until the pointer came over it), and a click on the desktop closes it. Needs Nova 2026.12.26 or later, which shows a popup on the screen by itself when its window isn't there; on an older Nova it is as it was.\n- `novamode toasts` and `novamode tray SECONDS window` (tests/wine.sh) try both; `ports/wine/novaprog.sh` builds these small programs (the test ran a month-old novamode without it)."
-    },
-    {
-     "version": "11.0-43",
-     "notes": "- Looking a file up by a name in another case than its own, or one that isn't there, no longer lists the whole folder: Nova (2026.12.20 or later) finds the name itself. Steam asks for thousands of such names as its pages load, and the listings were a tenth of Wine's processor time there. On an older Nova it works as before."
     }
    ]
   }
