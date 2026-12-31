@@ -892,19 +892,23 @@
   },
   {
    "name": "ladybird",
-   "version": "2026.10.18+7a8a84e0-20",
+   "version": "2026.10.18+7a8a84e0-21",
    "description": "A web browser with its own engine: today's web, JavaScript and all",
    "depends": [
     "fonts-noto"
    ],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/ladybird-2026.10.18_7a8a84e0-20.npk",
-   "size": 133111779,
-   "sha256": "6cc9fc4a212151bfd741f18d161b2cb4b4e3d0cc55f60882bb4ca32eed5655f2",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/ladybird-2026.10.18_7a8a84e0-21.npk",
+   "size": 133111701,
+   "sha256": "9055e0c76a018752e3d54627a0b11abfccb71664383d24c4d6d10a9924af0cd3",
    "title": "Ladybird",
    "category": "Internet",
    "about": "Ladybird is an independent web browser, written from scratch: its own HTML, CSS and JavaScript engines, so modern sites work, YouTube included.\nIt opens from Web in the dock, with tabs, an address bar, copy and paste. Each tab may use up to half the computer's memory; a page that runs away is closed alone.",
    "app": "web",
    "changes": [
+    {
+     "version": "2026.10.18+7a8a84e0-21",
+     "notes": "- A page whose layout doesn't settle in the rounds the browser allows it no longer ends with \"Ladybird flew off course\" (seen on YouTube as an advert loaded): the browser says so in the log and lays the page out again at its next change. Not yet seen happening since."
+    },
     {
      "version": "2026.10.18+7a8a84e0-20",
      "notes": "- A page no longer stops taking clicks and scrolling for good while its video plays on (seen scrolling YouTube): Nova's C library gave back the same number where the drawing code asked for the next smaller one, and a loop fitting rounded corners into a box never ended."
