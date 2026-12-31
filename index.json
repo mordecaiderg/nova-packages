@@ -842,17 +842,21 @@
   },
   {
    "name": "nova",
-   "version": "2026.12.31.1634",
+   "version": "2026.12.31.1650",
    "description": "Nova itself: the kernel and the system every app runs on",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.31.1634.npk",
-   "size": 47986140,
-   "sha256": "15b673d286041a5907a97f30a56a37ba8d39374f309f197856d282f2f480b4ff",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.31.1650.npk",
+   "size": 47987661,
+   "sha256": "1849aa077c4b0e75a4f60b58aa88237e1bb2539fb77205c0db4c261487fc11c4",
    "title": "Nova",
    "category": "System",
    "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
    "system": true,
    "changes": [
+    {
+     "version": "2026.12.31.1650",
+     "notes": "- The overview's pictures while they move: the nearest source pixel, not two mixed"
+    },
     {
      "version": "2026.12.31.1634",
      "notes": "- A faded picture two pixels at a time, and a scaled row's middle without its ends' tests"
@@ -968,10 +972,6 @@
     {
      "version": "2026.12.27.0653",
      "notes": "- A process may ask for up to 65536 open files; Wine's build turns ntsync on"
-    },
-    {
-     "version": "2026.12.27.0651",
-     "notes": "- /dev/ntsync: Windows' semaphores, mutexes and events in the kernel, for Wine"
     }
    ],
    "icon": "icons/nova.png",
