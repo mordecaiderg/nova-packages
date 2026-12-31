@@ -892,19 +892,23 @@
   },
   {
    "name": "ladybird",
-   "version": "2026.10.18+7a8a84e0-19",
+   "version": "2026.10.18+7a8a84e0-20",
    "description": "A web browser with its own engine: today's web, JavaScript and all",
    "depends": [
     "fonts-noto"
    ],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/ladybird-2026.10.18_7a8a84e0-19.npk",
-   "size": 133110186,
-   "sha256": "e58492838a183047cecf227d2dc65afeadf1f70609880c9e64d5d6c34d6c30bb",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/ladybird-2026.10.18_7a8a84e0-20.npk",
+   "size": 133111779,
+   "sha256": "6cc9fc4a212151bfd741f18d161b2cb4b4e3d0cc55f60882bb4ca32eed5655f2",
    "title": "Ladybird",
    "category": "Internet",
    "about": "Ladybird is an independent web browser, written from scratch: its own HTML, CSS and JavaScript engines, so modern sites work, YouTube included.\nIt opens from Web in the dock, with tabs, an address bar, copy and paste. Each tab may use up to half the computer's memory; a page that runs away is closed alone.",
    "app": "web",
    "changes": [
+    {
+     "version": "2026.10.18+7a8a84e0-20",
+     "notes": "- A page no longer stops taking clicks and scrolling for good while its video plays on (seen scrolling YouTube): Nova's C library gave back the same number where the drawing code asked for the next smaller one, and a loop fitting rounded corners into a box never ended."
+    },
     {
      "version": "2026.10.18+7a8a84e0-19",
      "notes": "- Less work for every frame of a page drawn on the graphics card: the picture is copied out of the card once. It was drawn bottom row first, so each frame was read into a cleared buffer and copied again, turned over: 33 MB cleared and copied a frame on a 3840x2160 screen, most of the drawing part's processor time during a 4K video. Not yet seen on a card."
