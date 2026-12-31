@@ -484,93 +484,6 @@
    ]
   },
   {
-   "name": "ladybird",
-   "version": "2026.10.18+7a8a84e0-17",
-   "description": "A web browser with its own engine: today's web, JavaScript and all",
-   "depends": [
-    "fonts-noto"
-   ],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/ladybird-2026.10.18_7a8a84e0-17.npk",
-   "size": 133099125,
-   "sha256": "93384f713f5591acfaf196963ea0403a233f59499805d5b979f02afa54f62b66",
-   "title": "Ladybird",
-   "category": "Internet",
-   "about": "Ladybird is an independent web browser, written from scratch: its own HTML, CSS and JavaScript engines, so modern sites work, YouTube included.\nIt opens from Web in the dock, with tabs, an address bar, copy and paste. Each tab may use up to half the computer's memory; a page that runs away is closed alone.",
-   "app": "web",
-   "changes": [
-    {
-     "version": "2026.10.18+7a8a84e0-17",
-     "notes": "- Smoother while pages draw: each piece of graphics memory a program takes is no longer handed to a device file that is closed again at once (a step for sharing memory, which Nova doesn't do): about a millisecond and a half of every other program waiting, each time."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-16",
-     "notes": "- The window's title is the page's alone: the browser's name is in Nova's top bar."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-15",
-     "notes": "- Opens again: the browser's programs are marked as programs, which Nova checks now that it has users (\"permission denied\")."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-14",
-     "notes": "- WebGL pages no longer close the tab on an NVIDIA card: the part of the browser that draws them stopped while setting up the card's memory."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-13",
-     "notes": "- WebGL, for 3D on web pages (maps, games, product viewers), on GeForce RTX 30 and 40 cards: drawn by the card through ANGLE on Vulkan. Needs the NVIDIA Graphics package; without an NVIDIA card pages see no WebGL, as before."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-12",
-     "notes": "- Leaving fullscreen on a YouTube video no longer closes the page (\"Ladybird flew off-course\"): a check in the browser's engine stopped it while the page was between styles."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-11",
-     "notes": "- Real fullscreen: a video's fullscreen button (or a page asking for it) fills the whole screen, without the browser's tabs and toolbar or Nova's top bar and dock. Esc (or the video's button again) goes back. Needs the Nova update published with it."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-10",
-     "notes": "- Pages with a lot to draw (YouTube) no longer stop the browser on an NVIDIA card: the graphics driver's way of counting finished GPU work was missing a piece it needed once enough had been drawn."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-9",
-     "notes": "- Drawing on an NVIDIA card works: the browser stopped at start on one, since a Vulkan question only a loader answers went unanswered."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-8",
-     "notes": "- With an NVIDIA RTX 30 or 40 card and the NVIDIA Graphics package, pages are drawn by the graphics card (Vulkan) instead of the processor. Without one nothing changes.\n- If drawing on the card misbehaves, `touch /.config/web-no-gpu` in the Terminal keeps the browser on the processor (and `rm /.config/web-no-gpu` undoes it)."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-7",
-     "notes": "- \"Open in New Tab\" (and links that open a new tab) show the tab: before, the page loaded somewhere hidden.\n- View Source works on big pages: their source is shown as plain text, in seconds instead of minutes.\n- No crash when the browser is closed with the Downloads page open."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-6",
-     "notes": "- Downloads work: they go into the new Downloads folder, and a notification says when each is done (or why it failed).\n- A Downloads button in the toolbar (or Ctrl+J) lists them, with progress while they run and Open / Show in folder when done.\n- \"Download Linked File As...\" asks where to save in Nova's Save window; screenshots from the page menu save the same way."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-5",
-     "notes": "- Right-click menus: on a page (back, forward, reload, copy, paste, select all, view source), a link (open in a new tab, download, copy its address), an image (open, save, copy) and selected text (search the web). The address bar has cut, copy, paste and \"Paste and Go\"; a tab has new tab, reload and close."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-4",
-     "notes": "- Emoji, symbols, math and every language's letters show on web pages: the browser now looks through all of Nova's fonts for a character the page's font lacks.\n- Brings the new Noto Fonts package with it."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-3",
-     "notes": "- The address bar edits like a text field: click to place the cursor, move it with the arrow keys, select with the mouse or Shift, and copy, cut and paste."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-2",
-     "notes": "- Pages that start helper programs no longer fail."
-    },
-    {
-     "version": "2026.10.18+7a8a84e0-1",
-     "notes": "- The first Ladybird for Nova."
-    }
-   ],
-   "icon": "icons/ladybird.png",
-   "icon_sha256": "c6904267ec1569c707297e3142852db0547b3992d94b9329666ab94e2f907492"
-  },
-  {
    "name": "nvidia-vulkan",
    "version": "26.2.6-32",
    "description": "Vulkan and OpenGL for NVIDIA cards (Mesa's NVK and Zink, Google's ANGLE): vktest, gltest and zinktest check the card, vkcube and glcube spin cubes",
@@ -976,6 +889,97 @@
    ],
    "icon": "icons/nova.png",
    "icon_sha256": "952b65839cb87b74e5b7fdf2fc6a73427c3acbd2c7959dcb8cd7d64f5a6813d6"
+  },
+  {
+   "name": "ladybird",
+   "version": "2026.10.18+7a8a84e0-18",
+   "description": "A web browser with its own engine: today's web, JavaScript and all",
+   "depends": [
+    "fonts-noto"
+   ],
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/ladybird-2026.10.18_7a8a84e0-18.npk",
+   "size": 133110243,
+   "sha256": "8e3ec536436ee61c660e75db5b35ef5420a083471c075a4bebfca29582faea67",
+   "title": "Ladybird",
+   "category": "Internet",
+   "about": "Ladybird is an independent web browser, written from scratch: its own HTML, CSS and JavaScript engines, so modern sites work, YouTube included.\nIt opens from Web in the dock, with tabs, an address bar, copy and paste. Each tab may use up to half the computer's memory; a page that runs away is closed alone.",
+   "app": "web",
+   "changes": [
+    {
+     "version": "2026.10.18+7a8a84e0-18",
+     "notes": "- A fullscreen 4K video keeps its frame rate while the page's controls show (YouTube): the browser may keep 1 GB of pictures on the graphics card instead of 256 MB. With less it threw them away after every frame and made them again, and each one made was several calls into the graphics driver that the desktop had to wait behind. Not yet seen on a card."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-17",
+     "notes": "- Smoother while pages draw: each piece of graphics memory a program takes is no longer handed to a device file that is closed again at once (a step for sharing memory, which Nova doesn't do): about a millisecond and a half of every other program waiting, each time."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-16",
+     "notes": "- The window's title is the page's alone: the browser's name is in Nova's top bar."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-15",
+     "notes": "- Opens again: the browser's programs are marked as programs, which Nova checks now that it has users (\"permission denied\")."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-14",
+     "notes": "- WebGL pages no longer close the tab on an NVIDIA card: the part of the browser that draws them stopped while setting up the card's memory."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-13",
+     "notes": "- WebGL, for 3D on web pages (maps, games, product viewers), on GeForce RTX 30 and 40 cards: drawn by the card through ANGLE on Vulkan. Needs the NVIDIA Graphics package; without an NVIDIA card pages see no WebGL, as before."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-12",
+     "notes": "- Leaving fullscreen on a YouTube video no longer closes the page (\"Ladybird flew off-course\"): a check in the browser's engine stopped it while the page was between styles."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-11",
+     "notes": "- Real fullscreen: a video's fullscreen button (or a page asking for it) fills the whole screen, without the browser's tabs and toolbar or Nova's top bar and dock. Esc (or the video's button again) goes back. Needs the Nova update published with it."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-10",
+     "notes": "- Pages with a lot to draw (YouTube) no longer stop the browser on an NVIDIA card: the graphics driver's way of counting finished GPU work was missing a piece it needed once enough had been drawn."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-9",
+     "notes": "- Drawing on an NVIDIA card works: the browser stopped at start on one, since a Vulkan question only a loader answers went unanswered."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-8",
+     "notes": "- With an NVIDIA RTX 30 or 40 card and the NVIDIA Graphics package, pages are drawn by the graphics card (Vulkan) instead of the processor. Without one nothing changes.\n- If drawing on the card misbehaves, `touch /.config/web-no-gpu` in the Terminal keeps the browser on the processor (and `rm /.config/web-no-gpu` undoes it)."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-7",
+     "notes": "- \"Open in New Tab\" (and links that open a new tab) show the tab: before, the page loaded somewhere hidden.\n- View Source works on big pages: their source is shown as plain text, in seconds instead of minutes.\n- No crash when the browser is closed with the Downloads page open."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-6",
+     "notes": "- Downloads work: they go into the new Downloads folder, and a notification says when each is done (or why it failed).\n- A Downloads button in the toolbar (or Ctrl+J) lists them, with progress while they run and Open / Show in folder when done.\n- \"Download Linked File As...\" asks where to save in Nova's Save window; screenshots from the page menu save the same way."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-5",
+     "notes": "- Right-click menus: on a page (back, forward, reload, copy, paste, select all, view source), a link (open in a new tab, download, copy its address), an image (open, save, copy) and selected text (search the web). The address bar has cut, copy, paste and \"Paste and Go\"; a tab has new tab, reload and close."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-4",
+     "notes": "- Emoji, symbols, math and every language's letters show on web pages: the browser now looks through all of Nova's fonts for a character the page's font lacks.\n- Brings the new Noto Fonts package with it."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-3",
+     "notes": "- The address bar edits like a text field: click to place the cursor, move it with the arrow keys, select with the mouse or Shift, and copy, cut and paste."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-2",
+     "notes": "- Pages that start helper programs no longer fail."
+    },
+    {
+     "version": "2026.10.18+7a8a84e0-1",
+     "notes": "- The first Ladybird for Nova."
+    }
+   ],
+   "icon": "icons/ladybird.png",
+   "icon_sha256": "c6904267ec1569c707297e3142852db0547b3992d94b9329666ab94e2f907492"
   }
  ]
 }
