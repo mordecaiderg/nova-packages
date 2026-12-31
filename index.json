@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-74",
+   "version": "11.0-75",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-74.npk",
-   "size": 154968834,
-   "sha256": "fb7f519ef8de82fa3dbeffcac3c5c4ec99c8fcc91ecd9e4b777b844bfe59f9fe",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-75.npk",
+   "size": 154968808,
+   "sha256": "a2cc70b47c532995e8fdc879abc6f8092323038ecb9b96eb11f83575159bf27b",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-75",
+     "notes": "- A mouse button no longer stays dead after a game changes its window while the button is held. Nova sends a button's release to the window that had the press; when that window had been made again meanwhile, the release was lost, the driver went on believing the button down, and passed on no later press of it (Drag n Wash: the first left click after Alt+Tab worked, then none). The driver now releases such a button at the window's next mouse event, and a press of a button it thinks is down is sent as a release and a press. Not yet tried with the game."
+    },
     {
      "version": "11.0-74",
      "notes": "- OpenGL shows in the window. 11.0-73 drew on the card and showed nothing: Wine's own off-screen path never puts a frame in a window, and it drew into one buffer while reading the other. Each finished frame is now read back from the card and put in the window as a picture (patch 0018). `wine novagl 10` shows a red triangle turning on blue: seen on the RTX 3080, about 400 frames a second in a small window. Not the fastest way (a copy out of the card each frame); no game tried yet."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-46",
      "notes": "- For finding out why Satisfactory stops (Unreal 5's own Vulkan, launch option `-vulkan`): the Vulkan driver inside Wine (NVK) no longer stops when a shader names a descriptor set its pipeline's layout hasn't got. It says so in Steam's log (`~/.wine/steam-nova.log`: \"nvk (Nova): a ... shader names set N binding M ...\" with what the layout does have), and makes the pipeline all the same. Three \"vkCreateGraphicsPipelines\" assertion boxes were what the game showed. A step towards the cause, not the cure: what such a shader reads from the missing set is undefined, so the picture may be wrong where it is used."
-    },
-    {
-     "version": "11.0-45",
-     "notes": "- A window put into Nova's dock is minimized for its Windows program too, as its own minimize button would make it, and comes back for it when it comes out of the dock. A program that shows such a window by itself brings it out of the dock: with Steam in the dock, choosing Library or Store in its tray icon's menu did what was asked and showed nothing. Needs Nova 2026.12.26.1758 or later (it tells a program its window went into the dock, and lets it ask for it back); on an older Nova it is as it was.\n- Steam's menu from its tray icon, with Steam in the dock, closes at a click on the desktop: 11.0-44 closed only a menu of Windows' own there, and Steam draws its own."
     }
    ]
   }
