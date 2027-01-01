@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-76",
+   "version": "11.0-77",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-76.npk",
-   "size": 154974010,
-   "sha256": "fdee13cef779440bbbf463dfe25daf7bcba60d6cff3e88fb1471c17d19530d07",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-77.npk",
+   "size": 154974738,
+   "sha256": "972e1fb0ca12b831a3633413e3870fe3b8c7bd4496de905a8dc1430697554de3",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-77",
+     "notes": "- Alt no longer stays down for Windows after Alt+Tab. Nova's switcher takes Alt's release for itself, Windows was never told, and its key state is one for all its programs: until Wine was started again Enter was Alt+Enter (two Unity games went in and out of full screen) and Space was Alt+Space (no jump). The driver now releases every key it sent down when its window loses or gets the keyboard, and Shift, Ctrl or Alt when an event of Nova's says they are up. Reproduced and fixed in the emulator (`novamode raw`, now in tests/wine.sh); not yet tried on the owner's PC."
+    },
     {
      "version": "11.0-76",
      "notes": "- Mouse buttons work in Unity 6 games (patch 0019: two commits from Wine after 11.0, unchanged). Unity 6's player asks for the mouse as pointer messages (EnableMouseInPointer) and takes the buttons from WM_POINTERDOWN/UP alone; Wine 11.0 answered \"not implemented\", so the game showed the pointer over its buttons and did nothing when they were clicked. Seen working on the owner's PC in Drag n Wash, started from a test copy of this build. 11.0-75's change was not the cause of that game's dead left click (it stays: the fault it fixes is real, though never seen).\n- `novamode raw SECONDS [buffer|pointer]`: the mouse read as game engines read it (raw input, by messages or GetRawInputBuffer; pointer messages).\n- Still open in Drag n Wash: changing its display mode ended it (a fault inside vkQueuePresentKHR's Unix side as its window was made again), and its window is made again over and over at sizes a few pixels apart when it is not fullscreen."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-48",
      "notes": "- The Vulkan driver (NVK) lists its kinds of memory in the order NVIDIA's own driver does: the card's memory, then ordinary host memory (plain, then cached), and last the card's memory seen through its small window (256 MiB for every program). A program that asks only for memory the processor can see takes the first kind that fits, which was the window: Satisfactory with `-vulkan` (11.0-47) ran the window out as it loaded its menu (\"vkMapMemory failed\", and in `/var/log/nvidia.log` \"can't alloc VA space for mapping\"). Changes which memory every Vulkan and DirectX program gets. Not seen yet on a graphics card."
-    },
-    {
-     "version": "11.0-47",
-     "notes": "- The Vulkan driver (NVK) lists one more kind of memory, the card's ordinary host memory once more as plainly \"host visible, coherent\". Unreal Engine 5 asks for a kind with exactly those two properties before it will use its \"bindless\" way of handing resources to the card, and games whose shaders exist only in that form (Satisfactory with `-vulkan`) then stopped with \"Trying to RegisterUniformBuffers but bindless is not supported!\". NVIDIA's own driver lists it. Not seen yet whether the game then starts."
     }
    ]
   }
