@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-75",
+   "version": "11.0-76",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-75.npk",
-   "size": 154968808,
-   "sha256": "a2cc70b47c532995e8fdc879abc6f8092323038ecb9b96eb11f83575159bf27b",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-76.npk",
+   "size": 154974010,
+   "sha256": "fdee13cef779440bbbf463dfe25daf7bcba60d6cff3e88fb1471c17d19530d07",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-76",
+     "notes": "- Mouse buttons work in Unity 6 games (patch 0019: two commits from Wine after 11.0, unchanged). Unity 6's player asks for the mouse as pointer messages (EnableMouseInPointer) and takes the buttons from WM_POINTERDOWN/UP alone; Wine 11.0 answered \"not implemented\", so the game showed the pointer over its buttons and did nothing when they were clicked. Seen working on the owner's PC in Drag n Wash, started from a test copy of this build. 11.0-75's change was not the cause of that game's dead left click (it stays: the fault it fixes is real, though never seen).\n- `novamode raw SECONDS [buffer|pointer]`: the mouse read as game engines read it (raw input, by messages or GetRawInputBuffer; pointer messages).\n- Still open in Drag n Wash: changing its display mode ended it (a fault inside vkQueuePresentKHR's Unix side as its window was made again), and its window is made again over and over at sizes a few pixels apart when it is not fullscreen."
+    },
     {
      "version": "11.0-75",
      "notes": "- A mouse button no longer stays dead after a game changes its window while the button is held. Nova sends a button's release to the window that had the press; when that window had been made again meanwhile, the release was lost, the driver went on believing the button down, and passed on no later press of it (Drag n Wash: the first left click after Alt+Tab worked, then none). The driver now releases such a button at the window's next mouse event, and a press of a button it thinks is down is sent as a release and a press. Not yet tried with the game."
@@ -573,10 +577,6 @@
     {
      "version": "11.0-47",
      "notes": "- The Vulkan driver (NVK) lists one more kind of memory, the card's ordinary host memory once more as plainly \"host visible, coherent\". Unreal Engine 5 asks for a kind with exactly those two properties before it will use its \"bindless\" way of handing resources to the card, and games whose shaders exist only in that form (Satisfactory with `-vulkan`) then stopped with \"Trying to RegisterUniformBuffers but bindless is not supported!\". NVIDIA's own driver lists it. Not seen yet whether the game then starts."
-    },
-    {
-     "version": "11.0-46",
-     "notes": "- For finding out why Satisfactory stops (Unreal 5's own Vulkan, launch option `-vulkan`): the Vulkan driver inside Wine (NVK) no longer stops when a shader names a descriptor set its pipeline's layout hasn't got. It says so in Steam's log (`~/.wine/steam-nova.log`: \"nvk (Nova): a ... shader names set N binding M ...\" with what the layout does have), and makes the pipeline all the same. Three \"vkCreateGraphicsPipelines\" assertion boxes were what the game showed. A step towards the cause, not the cure: what such a shader reads from the missing set is undefined, so the picture may be wrong where it is used."
     }
    ]
   }
