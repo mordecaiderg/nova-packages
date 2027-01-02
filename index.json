@@ -448,16 +448,20 @@
   },
   {
    "name": "wine",
-   "version": "11.0-78",
+   "version": "11.0-79",
    "description": "Wine: run Windows programs (early: a command, no app yet)",
    "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-78.npk",
-   "size": 154968304,
-   "sha256": "c66fe720e3dd7aa8e7ab0833316dfec42fee2496a5d115723af36a3a6ad19748",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/wine-11.0-79.npk",
+   "size": 154970553,
+   "sha256": "0613b0862f0f55a644fdc34b6bf36d21c164ab861c0167a4adb870bf1fba0152",
    "title": "Wine",
    "category": "System",
    "about": "Runs programs made for Windows, 64-bit and 32-bit, in windows of their own with sound: type wine and the program's name in the Terminal (wine notepad, wine winecfg, or a .exe in your home folder).\nThe first start sets up a Windows folder in your home folder (.wine), which takes a few minutes.\nDirectX through the graphics card (wine --dxvk) needs the NVIDIA driver and Vulkan packages.\nThis is an early version: games and Steam are not expected to work yet. It needs Nova installed on a disk, not started from a USB stick.",
    "changes": [
+    {
+     "version": "11.0-79",
+     "notes": "- A menu from a tray icon closes when you click the desktop or another program: BUG Clicker's stayed open whatever was clicked. Its menu has round corners, which makes it a see-through window, and those were never told of a click elsewhere. Needs the Nova update published with it. Menus that belong to an open window of their program close too when that window loses the keyboard."
+    },
     {
      "version": "11.0-78",
      "notes": "- A Windows program's see-through character on the desktop is see-through (BUG Clicker). A window drawn with UpdateLayeredWindow that stays in front of every window, or out of the taskbar, becomes a see-through popup of Nova's: each pixel with its own opacity, no frame or shadow, clicks going through where it is empty, and room to stand at the screen's edge. It was a dark box. Needs Nova 2027.01.02; on an older one it is a dark box still. `novamode pet` tries it. Seen working in the emulator, with the owner's own character: clicked, dragged, talking, back in its place after a restart; not yet tried on the owner's PC."
@@ -573,28 +577,29 @@
     {
      "version": "11.0-50",
      "notes": "- A Vulkan semaphore or fence keeps as many unfinished submissions as it is given (up to 4096) instead of 16: with 16 waiting, the next submission yielded in a loop until the oldest was done, and Unreal Engine 5 signals one timeline semaphore from every submission, over a hundred a frame. In Satisfactory that loop was half the submitting thread's time. Not seen yet what it does to the frame rate."
-    },
-    {
-     "version": "11.0-49",
-     "notes": "- The Vulkan driver no longer flushes the processor's caches over its descriptor tables and shader heap before each submission: Nova's backend for NVIDIA's driver marks the card's memory coherent, as NVK's own backend does for every card in a PC. In Satisfactory (the owner's PC, a profile) that flush was more than half the time of the thread that submits, which was busy nine tenths of the time. Not seen yet what it does to the frame rate."
     }
    ]
   },
   {
    "name": "bug-clicker",
-   "version": "1.0-1",
+   "version": "1.0-2",
    "description": "BUG Clicker: starts the Windows BUG Clicker, a character on the desktop, from the launcher",
    "depends": [
-    "wine"
+    "wine",
+    "archives"
    ],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/bug-clicker-1.0-1.npk",
-   "size": 693791,
-   "sha256": "0a0f0a99314a1d6c756829222bf18c1c07e7aee5ca9532d23dd02d5090ce480a",
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/testing/bug-clicker-1.0-2.npk",
+   "size": 695815,
+   "sha256": "bc8468305bb54fe958a90c299d7628f1f92ab012648450967ddb62c2a572fff0",
    "title": "BUG Clicker",
    "category": "Utilities",
    "about": "A character on your desktop that answers clicks, from a .cvclk file. BUG Clicker is a Windows program by BUG (@BUGnDEV, bugndev.web.app). Installing this installs Wine too, which runs it; the first start offers to download BUG Clicker itself (108 MB) from its maker's release page. Double-click a .cvclk file to start it and see where to import it. Your files are on its h: drive. Needs the Nova update from January 2027 and Wine 11.0-78 for a see-through character.",
    "app": "bug-clicker",
    "changes": [
+    {
+     "version": "1.0-2",
+     "notes": "- It no longer installs itself again at every start. BUG-Clicker.exe is an installer that unpacks the program behind a \"BUG Clicker Setup: Installing\" window, which stayed open (with an empty dark block under it while it worked) for as long as the program ran. The tile now unpacks the program once, into `~/.local/share/bug-clicker/app`, with the Archives package (installed with it), and starts the program itself: no setup window, and later starts are quick. Your characters and settings stay where they were."
+    },
     {
      "version": "1.0-1",
      "notes": "- New: a tile that starts the Windows BUG Clicker, a character on the desktop, under Wine. Needs Nova from 2 January 2027 and Wine 11.0-78, which make its windows see-through. The 860 MB the program leaves behind when a shutdown ends it are removed at the next start. With no BUG-Clicker.exe in Downloads it offers to download it from its maker's release page (108 MB, checked by its SHA-256). A double-click on a .cvclk file, in Files or on the desktop, starts it and says where to import the file."
