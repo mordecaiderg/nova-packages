@@ -754,143 +754,6 @@
    ]
   },
   {
-   "name": "nova",
-   "version": "2026.12.31.1740",
-   "description": "Nova itself: the kernel and the system every app runs on",
-   "depends": [],
-   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2026.12.31.1740.npk",
-   "size": 47987594,
-   "sha256": "cfa28449b93327ef1681099ede771a95d002615c1300300145c9437cefe55fbf",
-   "title": "Nova",
-   "category": "System",
-   "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
-   "system": true,
-   "changes": [
-    {
-     "version": "2026.12.31.1740",
-     "notes": "- Opening the overview: its backdrop kept between openings, the pictures' smaller copies averaged faster"
-    },
-    {
-     "version": "2026.12.31.1704",
-     "notes": "- The dock's own picture is kept through the overview's animation"
-    },
-    {
-     "version": "2026.12.31.1650",
-     "notes": "- The overview's pictures while they move: the nearest source pixel, not two mixed"
-    },
-    {
-     "version": "2026.12.31.1634",
-     "notes": "- A faded picture two pixels at a time, and a scaled row's middle without its ends' tests"
-    },
-    {
-     "version": "2026.12.30.2318",
-     "notes": "- The overview: its backdrop in one pass, and the whole screen once more at its animation's end"
-    },
-    {
-     "version": "2026.12.30.1933",
-     "notes": "- Frames go to the display with stores that pass the cache (copy_nt); slow turns say how fast"
-    },
-    {
-     "version": "2026.12.30.1916",
-     "notes": "- A frame's area goes to the flipping display once, not twice"
-    },
-    {
-     "version": "2026.12.30.0405",
-     "notes": "- A window made again keeps its Vulkan picture; the log says when one is made again (wine 11.0-70)"
-    },
-    {
-     "version": "2026.12.30.0232",
-     "notes": "- NV_WIN_BEHIND: a window opens behind the one in front; Wine's driver uses it for a window made again (wine 11.0-69)"
-    },
-    {
-     "version": "2026.12.29.1900",
-     "notes": "- NVK's submission timing only with NOVA_NVK_TIMING=1 (wine 11.0-67)"
-    },
-    {
-     "version": "2026.12.29.1833",
-     "notes": "- NVK on Nova keeps 128 MiB of a process's mappable memory in the card, the rest in the host's (wine 11.0-66)"
-    },
-    {
-     "version": "2026.12.29.1528",
-     "notes": "- Nova's libvulkan forgets a destroyed device (wine 11.0-61)"
-    },
-    {
-     "version": "2026.12.29.1514",
-     "notes": "- Nova's Vulkan offers VK_KHR_get_surface_capabilities2; the driver says what it refuses (wine 11.0-60)"
-    },
-    {
-     "version": "2026.12.29.1434",
-     "notes": "- The measuring build counts the pixels passes cover and clear; vkbench can run a fraction"
-    },
-    {
-     "version": "2026.12.29.1419",
-     "notes": "- After a mode the display refused, the desktop draws in the buffer the driver gives for the old one"
-    },
-    {
-     "version": "2026.12.29.0448",
-     "notes": "- NVK on Nova times each submission on the card and sums the time by what it holds"
-    },
-    {
-     "version": "2026.12.29.0436",
-     "notes": "- A submission that waits for the same channel's earlier work is handed to the card at once"
-    },
-    {
-     "version": "2026.12.29.0429",
-     "notes": "- Wine 11.0-57: NVK's reading of descriptors as draws are recorded is off unless asked for"
-    },
-    {
-     "version": "2026.12.29.0416",
-     "notes": "- NVK reads descriptors as draws are recorded only for Unreal Engine: DXVK writes them later"
-    },
-    {
-     "version": "2026.12.29.0353",
-     "notes": "- NVK reads a descriptor buffer's uniform buffer descriptors itself as a draw is recorded"
-    },
-    {
-     "version": "2026.12.29.0307",
-     "notes": "- A profile counts how ntsync's waits ended: signaled or out of time, and how late"
-    },
-    {
-     "version": "2026.12.29.0256",
-     "notes": "- selftest ntping: threads waking each other through ntsync's events, and short timed waits"
-    },
-    {
-     "version": "2026.12.29.0243",
-     "notes": "- The profiler's report of sleeps: threads seen for a moment don't take its places"
-    },
-    {
-     "version": "2026.12.28.2256",
-     "notes": "- The profiler's account of sleeps lists the busiest threads, each one's calls"
-    },
-    {
-     "version": "2026.12.28.2248",
-     "notes": "- Wine 11.0-54: the 3 ms of looking before a wait sleeps is taken out again"
-    },
-    {
-     "version": "2026.12.28.2230",
-     "notes": "- A wait for the card looks again for 3 ms before it sleeps: Nova's sleeps are a tick or two"
-    },
-    {
-     "version": "2026.12.28.2124",
-     "notes": "- SIGCHLD before the parent is woken; a removed or cut file's shared pages are forgotten"
-    },
-    {
-     "version": "2026.12.28.2020",
-     "notes": "- The profiler's stack walk reads only a program's own memory"
-    },
-    {
-     "version": "2026.12.28.0747",
-     "notes": "- A profile's end says how long each thread was off a processor, and asleep in what"
-    },
-    {
-     "version": "2026.12.28.0253",
-     "notes": "- NVK is given the card's ZCULL parameters, so its coarse depth test is used"
-    }
-   ],
-   "icon": "icons/nova.png",
-   "icon_sha256": "952b65839cb87b74e5b7fdf2fc6a73427c3acbd2c7959dcb8cd7d64f5a6813d6"
-  },
-  {
    "name": "ladybird",
    "version": "2026.10.18+7a8a84e0-21",
    "description": "A web browser with its own engine: today's web, JavaScript and all",
@@ -992,6 +855,143 @@
    ],
    "icon": "icons/ladybird.png",
    "icon_sha256": "c6904267ec1569c707297e3142852db0547b3992d94b9329666ab94e2f907492"
+  },
+  {
+   "name": "nova",
+   "version": "2027.01.02.0603",
+   "description": "Nova itself: the kernel and the system every app runs on",
+   "depends": [],
+   "file": "https://github.com/mordecaiderg/nova-packages/releases/download/packages/nova-2027.01.02.0603.npk",
+   "size": 47993113,
+   "sha256": "e4b28f4c2d00e1712b4034de81282b0a1a6150595040994a222eaf6bb5996cc1",
+   "title": "Nova",
+   "category": "System",
+   "about": "Updates Nova on the disk it was installed on. The new version starts at the next restart; the one you have now stays in the boot menu as \"Nova (previous version)\", in case the new one misbehaves. Your apps, settings and files aren't touched.\nA Nova running from a USB stick is updated by writing a new image to the stick.",
+   "system": true,
+   "changes": [
+    {
+     "version": "2027.01.02.0603",
+     "notes": "- BUG Clicker: one install from the Store, and .cvclk files open it"
+    },
+    {
+     "version": "2027.01.02.0249",
+     "notes": "- BUG Clicker: a launcher tile, Wine 11.0-78, and a test of see-through characters"
+    },
+    {
+     "version": "2027.01.02.0244",
+     "notes": "- See-through windows: NV_WIN_ALPHA, and Windows programs' layered windows"
+    },
+    {
+     "version": "2027.01.01.0250",
+     "notes": "- Wine: mouse buttons in Unity 6 games (11.0-76, patch 0019)"
+    },
+    {
+     "version": "2026.12.31.1933",
+     "notes": "- libc: nextafterf and nexttowardf step a float, not a double"
+    },
+    {
+     "version": "2026.12.31.1740",
+     "notes": "- Opening the overview: its backdrop kept between openings, the pictures' smaller copies averaged faster"
+    },
+    {
+     "version": "2026.12.31.1704",
+     "notes": "- The dock's own picture is kept through the overview's animation"
+    },
+    {
+     "version": "2026.12.31.1650",
+     "notes": "- The overview's pictures while they move: the nearest source pixel, not two mixed"
+    },
+    {
+     "version": "2026.12.31.1634",
+     "notes": "- A faded picture two pixels at a time, and a scaled row's middle without its ends' tests"
+    },
+    {
+     "version": "2026.12.30.2318",
+     "notes": "- The overview: its backdrop in one pass, and the whole screen once more at its animation's end"
+    },
+    {
+     "version": "2026.12.30.1933",
+     "notes": "- Frames go to the display with stores that pass the cache (copy_nt); slow turns say how fast"
+    },
+    {
+     "version": "2026.12.30.1916",
+     "notes": "- A frame's area goes to the flipping display once, not twice"
+    },
+    {
+     "version": "2026.12.30.0405",
+     "notes": "- A window made again keeps its Vulkan picture; the log says when one is made again (wine 11.0-70)"
+    },
+    {
+     "version": "2026.12.30.0232",
+     "notes": "- NV_WIN_BEHIND: a window opens behind the one in front; Wine's driver uses it for a window made again (wine 11.0-69)"
+    },
+    {
+     "version": "2026.12.29.1900",
+     "notes": "- NVK's submission timing only with NOVA_NVK_TIMING=1 (wine 11.0-67)"
+    },
+    {
+     "version": "2026.12.29.1833",
+     "notes": "- NVK on Nova keeps 128 MiB of a process's mappable memory in the card, the rest in the host's (wine 11.0-66)"
+    },
+    {
+     "version": "2026.12.29.1528",
+     "notes": "- Nova's libvulkan forgets a destroyed device (wine 11.0-61)"
+    },
+    {
+     "version": "2026.12.29.1514",
+     "notes": "- Nova's Vulkan offers VK_KHR_get_surface_capabilities2; the driver says what it refuses (wine 11.0-60)"
+    },
+    {
+     "version": "2026.12.29.1434",
+     "notes": "- The measuring build counts the pixels passes cover and clear; vkbench can run a fraction"
+    },
+    {
+     "version": "2026.12.29.1419",
+     "notes": "- After a mode the display refused, the desktop draws in the buffer the driver gives for the old one"
+    },
+    {
+     "version": "2026.12.29.0448",
+     "notes": "- NVK on Nova times each submission on the card and sums the time by what it holds"
+    },
+    {
+     "version": "2026.12.29.0436",
+     "notes": "- A submission that waits for the same channel's earlier work is handed to the card at once"
+    },
+    {
+     "version": "2026.12.29.0429",
+     "notes": "- Wine 11.0-57: NVK's reading of descriptors as draws are recorded is off unless asked for"
+    },
+    {
+     "version": "2026.12.29.0416",
+     "notes": "- NVK reads descriptors as draws are recorded only for Unreal Engine: DXVK writes them later"
+    },
+    {
+     "version": "2026.12.29.0353",
+     "notes": "- NVK reads a descriptor buffer's uniform buffer descriptors itself as a draw is recorded"
+    },
+    {
+     "version": "2026.12.29.0307",
+     "notes": "- A profile counts how ntsync's waits ended: signaled or out of time, and how late"
+    },
+    {
+     "version": "2026.12.29.0256",
+     "notes": "- selftest ntping: threads waking each other through ntsync's events, and short timed waits"
+    },
+    {
+     "version": "2026.12.29.0243",
+     "notes": "- The profiler's report of sleeps: threads seen for a moment don't take its places"
+    },
+    {
+     "version": "2026.12.28.2256",
+     "notes": "- The profiler's account of sleeps lists the busiest threads, each one's calls"
+    },
+    {
+     "version": "2026.12.28.2248",
+     "notes": "- Wine 11.0-54: the 3 ms of looking before a wait sleeps is taken out again"
+    }
+   ],
+   "icon": "icons/nova.png",
+   "icon_sha256": "952b65839cb87b74e5b7fdf2fc6a73427c3acbd2c7959dcb8cd7d64f5a6813d6"
   }
  ]
 }
